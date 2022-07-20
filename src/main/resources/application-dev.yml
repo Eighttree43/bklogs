@@ -1,0 +1,14 @@
+server:
+  port: 9081
+  servlet:
+    context-path: /bklogs
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 431267212
+    url: jdbc:mysql://120.48.36.240:3306/bklogs?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.eighttree.**.*.entity
