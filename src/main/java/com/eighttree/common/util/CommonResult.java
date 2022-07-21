@@ -1,8 +1,11 @@
 package com.eighttree.common.util;
 
+import lombok.Data;
+
 /**
  * @author 八棵树
  */
+@Data
 public class CommonResult<T> {
     /**
      * 成功状态码

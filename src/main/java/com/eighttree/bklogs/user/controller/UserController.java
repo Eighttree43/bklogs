@@ -18,7 +18,7 @@ import javax.annotation.Resource;
  * @since 2022-07-20 16:29:53
  */
 @RestController
-@RequestMapping("user")
+@RequestMapping("web/user")
 public class UserController extends ApiResult {
     /**
      * 服务对象
