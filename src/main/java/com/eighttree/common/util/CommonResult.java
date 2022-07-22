@@ -1,32 +1,16 @@
 package com.eighttree.common.util;
 
-import lombok.Data;
+import lombok.Getter;
 
 /**
  * @author 八棵树
  */
-@Data
-public class CommonResult<T> {
-    /**
-     * 成功状态码
-     */
-    public static final String STATUS_SUCCESS = "0";
-    /**
-     * 失败状态码
-     */
-    public static final String STATUS_FAILURE = "-1";
-    /**
-     * 成功时默认注释
-     */
-    public static final String DESC_SUCCESS = "操作成功！";
-    /**
-     * 失败时默认注释
-     */
-    public static final String DESC_FAILURE = "操作失败了";
+@Getter
+public  class CommonResult<T> {
     /**
      * 状态码
      */
-    private String status;
+    private int status;
     /**
      * 操作注释
      */
@@ -36,13 +20,13 @@ public class CommonResult<T> {
      */
     private T result;
 
-    private CommonResult(String status, String desc, T result) {
+    private CommonResult(int status, String desc, T result) {
         this.status = status;
         this.desc = desc;
         this.result = result;
     }
 
-    public static <T> CommonResult<T> create(String status, String desc, T result) {
+    public static <T> CommonResult<T> create(int status, String desc, T result) {
         return new CommonResult<>(status, desc, result);
     }
 }
