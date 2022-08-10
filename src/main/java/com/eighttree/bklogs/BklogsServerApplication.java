@@ -7,8 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * @author 八棵树
  */
-@SpringBootApplication
-@MapperScan({"com.baomidou.mybatisplus.samples.quickstart.mapper", "com.eighttree.bklogs.*.dao"})
+@SpringBootApplication(scanBasePackages = "com.eighttree.*")
+@MapperScan(basePackages = "com.eighttree.bklogs.*.dao")
 public class BklogsServerApplication {
 
     public static void main(String[] args) {

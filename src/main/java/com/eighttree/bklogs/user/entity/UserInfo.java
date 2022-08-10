@@ -1,30 +1,36 @@
 package com.eighttree.bklogs.user.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.util.Date;
 
 /**
- * (User)表实体类
+ * (user_info)表实体类
  *
  * @author 八棵树
  * @since 2022-07-20 16:29:54
  */
 @Data
-@TableName("user")
-public class User extends Model<User> {
+@EqualsAndHashCode(callSuper = false)
+@TableName("user_info")
+public class UserInfo extends Model<UserInfo> {
     /**
      * 主键id
      */
+    @TableId(value = "id", type = IdType.ASSIGN_UUID)
     private String id;
     /**
      * 用户名
      */
-    private String name;
+    private String username;
     /**
      * 昵称
      */
@@ -32,6 +38,7 @@ public class User extends Model<User> {
     /**
      * 邮箱
      */
+    @NotNull(message = "邮箱不能为空")
     private String email;
     /**
      * 密码
