@@ -14,7 +14,13 @@ public enum ApiResultCode {
     /**
      * 失败
      */
-    FAILED(-1, "请求失败");
+    FAILED(-1, "请求失败"),
+
+    /**
+     * 携带自定义失败原因
+     */
+    FAILED_DESC(-2, "请求失败");
+
     /**
      * 状态码
      */
