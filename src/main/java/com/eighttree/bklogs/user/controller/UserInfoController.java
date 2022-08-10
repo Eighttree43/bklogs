@@ -1,13 +1,17 @@
 package com.eighttree.bklogs.user.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.eighttree.bklogs.user.dto.UserSelectCommand;
 import com.eighttree.bklogs.user.entity.UserInfo;
 import com.eighttree.bklogs.user.service.UserInfoService;
 import com.eighttree.common.util.ApiResult;
 import com.eighttree.common.util.CommonResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
@@ -36,7 +40,6 @@ public class UserInfoController extends ApiResult {
     @PostMapping("/userCreate")
     public CommonResult<String> userCreate(@Validated @RequestBody UserInfo userInfo) {
         log.debug("@新增用户.................controller.................");
-        String date = userInfo.getCreateTime().toString();
         userInfoService.userCreate(userInfo);
         return success();
     }
@@ -44,15 +47,13 @@ public class UserInfoController extends ApiResult {
     /**
      * 分页获取用户信息
      *
-     * @param pageNum  当前页
-     * @param pageSize 页面大小
+     * @param command 查询命令
      * @return page
      */
-    @GetMapping("/getPage")
-    public CommonResult<IPage<HashMap<String, Object>>> getPage(@RequestParam("pageNum") Integer pageNum,
-                                                                @RequestParam("pageSize") Integer pageSize) {
+    @PostMapping("/getPage")
+    public CommonResult<IPage<HashMap<String, Object>>> getPage(@RequestBody UserSelectCommand command) {
         log.debug("@分页获取用户信息.................controller.................");
-        IPage<HashMap<String, Object>> page = userInfoService.getPage(pageNum, pageSize);
+        IPage<HashMap<String, Object>> page = userInfoService.getPage(command);
         return success(page);
     }
 }

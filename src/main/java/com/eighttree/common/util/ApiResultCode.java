@@ -14,21 +14,16 @@ public enum ApiResultCode {
     /**
      * 失败
      */
-    FAILED(-1, "请求失败"),
-
-    /**
-     * 携带自定义失败原因
-     */
-    FAILED_DESC(-2, "请求失败");
+    FAILED(-1, "请求失败");
 
     /**
      * 状态码
      */
-    private int status;
+    private final int status;
     /**
      * 描述
      */
-    private String desc;
+    private final String desc;
 
     ApiResultCode(int status, String desc) {
         this.status = status;

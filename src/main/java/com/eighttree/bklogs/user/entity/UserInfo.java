@@ -30,6 +30,7 @@ public class UserInfo extends Model<UserInfo> {
     /**
      * 用户名
      */
+    @NotNull(message = "用户名不能为空")
     private String username;
     /**
      * 昵称

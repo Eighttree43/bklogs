@@ -22,7 +22,7 @@ public class ControllerExceptionAdvice extends ApiResult {
     public CommonResult<String> exceptionHandler(BindException e) {
         ObjectError o = e.getBindingResult().getAllErrors().get(0);
         log.error(o.getDefaultMessage());
-        return failure(ApiResultCode.FAILED_DESC.getStatus(), ApiResultCode.FAILED_DESC.getDesc(), o.getDefaultMessage());
+        return failure(ApiResultCode.FAILED.getStatus(), ApiResultCode.FAILED.getDesc(), o.getDefaultMessage());
     }
 
     /**
@@ -35,6 +35,6 @@ public class ControllerExceptionAdvice extends ApiResult {
     public CommonResult<String> exceptionHandler(Exception e) {
         log.error(e.getMessage());
         e.printStackTrace();
-        return failure(ApiResultCode.FAILED_DESC.getStatus(), ApiResultCode.FAILED_DESC.getDesc(), e.getMessage());
+        return failure(ApiResultCode.FAILED.getStatus(), ApiResultCode.FAILED.getDesc(), e.getMessage());
     }
 }

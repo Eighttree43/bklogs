@@ -2,6 +2,7 @@ package com.eighttree.bklogs.user.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.eighttree.bklogs.user.dto.UserSelectCommand;
 import com.eighttree.bklogs.user.entity.UserInfo;
 
 import java.util.HashMap;
@@ -23,10 +24,17 @@ public interface UserInfoService extends IService<UserInfo> {
     /**
      * 分页获取用户信息
      *
-     * @param pageNum  当前页
-     * @param pageSize 页面大小
+     * @param command 查询命令
      * @return page
      */
-    IPage<HashMap<String,Object>> getPage(Integer pageNum, Integer pageSize);
+    IPage<HashMap<String, Object>> getPage(UserSelectCommand command);
+
+    /**
+     * 查询用户数目
+     *
+     * @param command 命令
+     * @return 用户数目
+     */
+    Long getUserCont(UserSelectCommand command);
 }
 
