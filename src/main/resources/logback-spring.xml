@@ -77,15 +77,15 @@ scanPeriod 设置监测配置文件是否有修改的时间间隔，如果没有
         </filter>
     </appender>
 
-    <logger name="com.ctsi" level="DEBUG"/><!--单独对package设定日志级别，设置后日志级别以此为准-->
-    <logger name="org.springframework" level="ERROR"/>
-    <logger name="ch.qos.logback" level="ERROR"/>
-    <logger name="org.quartz" level="ERROR"/>
-    <logger name="org.apache.commons" level="ERROR"/>
-    <logger name="org.mybatis" level="ERROR"/>
-    <logger name="org.apache.ibatis" level="ERROR"/>
-    <logger name="org.apache.http" level="ERROR"/>
-    <logger name="org.apache.kafka" level="WARN"/>
+    <logger name="com.eighttree" level="DEBUG"/><!--单独对package设定日志级别，设置后日志级别以此为准-->
+    <logger name="org.springframework" level="DEBUG"/>
+    <logger name="ch.qos.logback" level="DEBUG"/>
+    <logger name="org.quartz" level="DEBUG"/>
+    <logger name="org.apache.commons" level="DEBUG"/>
+    <logger name="org.mybatis" level="DEBUG"/>
+    <logger name="org.apache.ibatis" level="DEBUG"/>
+    <logger name="org.apache.http" level="DEBUG"/>
+    <logger name="org.apache.kafka" level="DEBUG"/>
 
 
     <root level="DEBUG"><!--通过level指定全局日志级别 -->
