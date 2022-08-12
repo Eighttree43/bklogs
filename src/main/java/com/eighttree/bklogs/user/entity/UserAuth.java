@@ -15,7 +15,7 @@ import java.util.Date;
 /**
  * (user_auth)表实体类
  *
- * @author makejava
+ * @author Eighttree
  * @since 2022-08-12 10:27:25
  */
 @Data
@@ -30,7 +30,6 @@ public class UserAuth extends Model<UserAuth> {
     /**
      * 用户信息id
      */
-    @TableId(value = "id", type = IdType.ASSIGN_UUID)
     private String userInfoId;
     /**
      * 密码
