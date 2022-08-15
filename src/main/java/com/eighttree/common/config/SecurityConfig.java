@@ -1,6 +1,8 @@
 package com.eighttree.common.config;
 
 
+import com.eighttree.common.handler.AccessDeniedHandlerImpl;
+import com.eighttree.common.handler.AuthenticationEntryPointImpl;
 import com.eighttree.common.handler.AuthenticationFailHandlerImpl;
 import com.eighttree.common.handler.AuthenticationSuccessHandlerImpl;
 import org.springframework.context.annotation.Bean;
@@ -24,6 +26,10 @@ public class SecurityConfig implements WebMvcConfigurer {
     AuthenticationSuccessHandlerImpl authenticationSuccessHandler;
     @Resource
     AuthenticationFailHandlerImpl authenticationFailureHandler;
+    @Resource
+    AuthenticationEntryPointImpl authenticationEntryPoint;
+    @Resource
+    AccessDeniedHandlerImpl accessDeniedHandler;
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -46,6 +52,10 @@ public class SecurityConfig implements WebMvcConfigurer {
                 .and()
                 //关闭跨站请求伪造攻击拦截
                 .csrf().disable().exceptionHandling()
+                //未登录处理
+                .authenticationEntryPoint(authenticationEntryPoint)
+                //权限不足处理
+                .accessDeniedHandler(accessDeniedHandler)
                 .and()
                 .build();
     }
