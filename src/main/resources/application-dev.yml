@@ -1,7 +1,5 @@
 server:
   port: 9081
-  servlet:
-    context-path: /bklogs
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver

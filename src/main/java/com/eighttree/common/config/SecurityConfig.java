@@ -1,15 +1,18 @@
 package com.eighttree.common.config;
 
 
-import com.eighttree.common.handler.AccessDeniedHandlerImpl;
-import com.eighttree.common.handler.AuthenticationEntryPointImpl;
-import com.eighttree.common.handler.AuthenticationFailHandlerImpl;
-import com.eighttree.common.handler.AuthenticationSuccessHandlerImpl;
+import com.eighttree.common.handler.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.access.AccessDecisionManager;
+import org.springframework.security.config.annotation.ObjectPostProcessor;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.FilterInvocationSecurityMetadataSource;
+import org.springframework.security.web.access.intercept.FilterSecurityInterceptor;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import javax.annotation.Resource;
@@ -32,6 +35,26 @@ public class SecurityConfig implements WebMvcConfigurer {
     AccessDeniedHandlerImpl accessDeniedHandler;
 
     @Bean
+    public FilterInvocationSecurityMetadataSource securityMetadataSource() {
+        return new FilterInvocationSecurityMetadataSourceImpl();
+    }
+
+    @Bean
+    public AccessDecisionManager accessDecisionManager() {
+        return new AccessDecisionManagerImpl();
+    }
+
+    /**
+     * 密码加密
+     *
+     * @return 加密方式
+     */
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
                 //表单登录
@@ -41,22 +64,24 @@ public class SecurityConfig implements WebMvcConfigurer {
                 //登录成功后操作
                 .successHandler(authenticationSuccessHandler)
                 //登录失败后操作
-                .failureHandler(authenticationFailureHandler)
-                .and()
+                .failureHandler(authenticationFailureHandler).and()
                 //授权配置
-                .authorizeRequests()
+                .authorizeRequests().withObjectPostProcessor(new ObjectPostProcessor<FilterSecurityInterceptor>() {
+
+                    @Override
+                    public <O extends FilterSecurityInterceptor> O postProcess(O object) {
+                        object.setSecurityMetadataSource(securityMetadataSource());
+                        object.setAccessDecisionManager(accessDecisionManager());
+                        return object;
+                    }
+                })
                 //所有请求
-                .anyRequest()
-                //所有资源
-                .authenticated()
-                .and()
+                .anyRequest().permitAll().and()
                 //关闭跨站请求伪造攻击拦截
                 .csrf().disable().exceptionHandling()
                 //未登录处理
                 .authenticationEntryPoint(authenticationEntryPoint)
                 //权限不足处理
-                .accessDeniedHandler(accessDeniedHandler)
-                .and()
-                .build();
+                .accessDeniedHandler(accessDeniedHandler).and().build();
     }
 }

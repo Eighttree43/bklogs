@@ -2,9 +2,12 @@ package com.eighttree.bklogs.user.dto;
 
 import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 登录用户实体
@@ -29,6 +32,10 @@ public class UserDetailDTO implements UserDetails {
      * 密码
      */
     private String password;
+    /**
+     * 用户角色
+     */
+    private List<String> roleList;
 
     /**
      * 返回授予用户的权限
@@ -37,7 +44,7 @@ public class UserDetailDTO implements UserDetails {
      */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return null;
+        return this.roleList.stream().map(SimpleGrantedAuthority::new).collect(Collectors.toSet());
     }
 
     /**
