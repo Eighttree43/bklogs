@@ -1,4 +1,4 @@
-package com.eighttree.common.util;
+package com.eighttree.bklogs.common.util;
 
 import com.eighttree.bklogs.user.dto.UserDetailDTO;
 import org.springframework.security.core.context.SecurityContextHolder;

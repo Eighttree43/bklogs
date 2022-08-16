@@ -1,8 +1,9 @@
-package com.eighttree.common.handler;
+package com.eighttree.bklogs.common.handler;
 
 import com.alibaba.fastjson.JSON;
-import com.eighttree.common.constant.CommonConst;
-import com.eighttree.common.util.ApiResult;
+import com.eighttree.bklogs.common.constant.CommonConst;
+import com.eighttree.bklogs.common.util.ApiResult;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
@@ -18,10 +19,12 @@ import java.io.IOException;
  * @author Eighttree
  */
 @Component
+@Slf4j
 public class AccessDeniedHandlerImpl extends ApiResult implements AccessDeniedHandler {
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException, ServletException {
         response.setContentType(CommonConst.APPLICATION_JSON);
-        response.getWriter().write(JSON.toJSONString(failure("用户权限不足")));
+        log.error(accessDeniedException.getMessage());
+        response.getWriter().write(JSON.toJSONString(failure(accessDeniedException.getMessage())));
     }
 }

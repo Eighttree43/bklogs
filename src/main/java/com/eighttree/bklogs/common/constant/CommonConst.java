@@ -1,4 +1,4 @@
-package com.eighttree.common.constant;
+package com.eighttree.bklogs.common.constant;
 
 /**
  * 公共常量

@@ -1,10 +1,10 @@
-package com.eighttree.common.handler;
+package com.eighttree.bklogs.common.handler;
 
 import com.alibaba.fastjson.JSON;
+import com.eighttree.bklogs.common.constant.CommonConst;
+import com.eighttree.bklogs.common.util.ApiResult;
+import com.eighttree.bklogs.common.util.UserUtils;
 import com.eighttree.bklogs.user.dto.UserDetailDTO;
-import com.eighttree.common.constant.CommonConst;
-import com.eighttree.common.util.ApiResult;
-import com.eighttree.common.util.UserUtils;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;

@@ -1,8 +1,9 @@
-package com.eighttree.common.handler;
+package com.eighttree.bklogs.common.handler;
 
 import com.alibaba.fastjson.JSON;
-import com.eighttree.common.constant.CommonConst;
-import com.eighttree.common.util.ApiResult;
+import com.eighttree.bklogs.common.constant.CommonConst;
+import com.eighttree.bklogs.common.util.ApiResult;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
@@ -18,10 +19,12 @@ import java.io.IOException;
  * @author Eighttree
  */
 @Component
+@Slf4j
 public class AuthenticationEntryPointImpl extends ApiResult implements AuthenticationEntryPoint {
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
         response.setContentType(CommonConst.APPLICATION_JSON);
-        response.getWriter().write(JSON.toJSONString(failure("用户未登录")));
+        log.error(authException.getMessage());
+        response.getWriter().write(JSON.toJSONString(failure(authException.getMessage())));
     }
 }

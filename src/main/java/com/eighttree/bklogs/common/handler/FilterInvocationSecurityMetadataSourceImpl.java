@@ -1,4 +1,4 @@
-package com.eighttree.common.handler;
+package com.eighttree.bklogs.common.handler;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.text.AntPathMatcher;

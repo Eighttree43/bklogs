@@ -1,4 +1,4 @@
-package com.eighttree.common.util;
+package com.eighttree.bklogs.common.util;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.Data;

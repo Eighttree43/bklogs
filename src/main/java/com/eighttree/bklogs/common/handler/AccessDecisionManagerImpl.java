@@ -1,4 +1,4 @@
-package com.eighttree.common.handler;
+package com.eighttree.bklogs.common.handler;
 
 import org.springframework.security.access.AccessDecisionManager;
 import org.springframework.security.access.AccessDeniedException;
@@ -28,11 +28,11 @@ public class AccessDecisionManagerImpl implements AccessDecisionManager {
                 .collect(Collectors.toList());
         //与资源需要的角色进行匹配
         for (ConfigAttribute i : configAttributes) {
-            if (permissionList.contains(i.getAttribute())) {
+            if (permissionList.contains(i.getAttribute()) || "disable".equals(i.getAttribute())) {
                 return;
             }
         }
-        throw new InsufficientAuthenticationException("没有操作权限");
+        throw new AccessDeniedException("无权操作");
     }
 
     @Override

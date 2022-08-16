@@ -2,10 +2,10 @@ package com.eighttree.bklogs.user.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.eighttree.bklogs.common.util.Asserts;
 import com.eighttree.bklogs.user.dao.UserAuthDao;
 import com.eighttree.bklogs.user.entity.UserAuth;
 import com.eighttree.bklogs.user.service.UserAuthService;
-import com.eighttree.common.util.Asserts;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 

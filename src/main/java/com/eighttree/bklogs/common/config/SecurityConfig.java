@@ -1,7 +1,7 @@
-package com.eighttree.common.config;
+package com.eighttree.bklogs.common.config;
 
 
-import com.eighttree.common.handler.*;
+import com.eighttree.bklogs.common.handler.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.access.AccessDecisionManager;

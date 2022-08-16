@@ -1,6 +1,6 @@
 package com.eighttree.bklogs.user.dto;
 
-import com.eighttree.common.util.PageUtil;
+import com.eighttree.bklogs.common.util.PageUtil;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

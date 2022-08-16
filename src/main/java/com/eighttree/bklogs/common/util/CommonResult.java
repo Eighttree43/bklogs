@@ -1,4 +1,4 @@
-package com.eighttree.common.util;
+package com.eighttree.bklogs.common.util;
 
 import lombok.Getter;
 

@@ -1,4 +1,4 @@
-package com.eighttree.common.config;
+package com.eighttree.bklogs.common.config;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.eighttree.bklogs.role.dao.RoleDao;
