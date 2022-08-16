@@ -32,7 +32,7 @@ public class AccessDecisionManagerImpl implements AccessDecisionManager {
                 return;
             }
         }
-        throw new RuntimeException("没有操作权限");
+        throw new InsufficientAuthenticationException("没有操作权限");
     }
 
     @Override
