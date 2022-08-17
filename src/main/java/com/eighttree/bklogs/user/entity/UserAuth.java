@@ -28,10 +28,6 @@ public class UserAuth extends Model<UserAuth> {
     @TableId(value = "id", type = IdType.ASSIGN_UUID)
     private String id;
     /**
-     * 用户信息id
-     */
-    private String userInfoId;
-    /**
      * 密码
      */
     @NotNull(message = "密码不能为空")
@@ -41,6 +37,14 @@ public class UserAuth extends Model<UserAuth> {
      */
     @NotNull(message = "用户名不能为空")
     private String username;
+    /**
+     * 昵称
+     */
+    private String nickname;
+    /**
+     * 邮箱
+     */
+    private String email;
 
     /**
      * 创建时间
