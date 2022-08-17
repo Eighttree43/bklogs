@@ -18,7 +18,11 @@ public enum ApiResultCode {
     /**
      * 未登录
      */
-    UN_LOGIN(-2, "未登录");
+    UN_LOGIN(-2, "未登录"),
+    /**
+     * 权限出错
+     */
+    NO_AUTHORITIES(-3, "权限出错");
 
     /**
      * 状态码

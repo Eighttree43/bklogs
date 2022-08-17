@@ -1,6 +1,7 @@
 package com.eighttree.bklogs.common.util;
 
 import com.eighttree.bklogs.user.dto.UserDetailDTO;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -71,6 +72,17 @@ public class TokenUtil {
             builder.setExpiration(new Date(exp));
         }
         return builder.compact();
+    }
+
+    /**
+     * 解析token
+     *
+     * @param token token
+     * @return 载荷信息
+     */
+    public static Claims paresJwt(String token) {
+
+        return Jwts.parser().setSigningKey(JWT_SECRET).parseClaimsJws(token).getBody();
     }
 
     private static List<String> authoritiesToArray(Collection<? extends GrantedAuthority> authorities) {

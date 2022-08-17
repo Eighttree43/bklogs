@@ -32,8 +32,8 @@ public class ControllerExceptionAdvice extends ApiResult {
      * @param e 异常
      * @return 异常
      */
-    @ExceptionHandler(Exception.class)
-    public CommonResult<String> exceptionHandler(Exception e) {
+    @ExceptionHandler(RuntimeException.class)
+    public CommonResult<String> exceptionHandler(RuntimeException e) {
         log.error(e.getMessage());
         e.printStackTrace();
         return failure(ApiResultCode.FAILED.getStatus(), ApiResultCode.FAILED.getDesc(), e.getMessage());

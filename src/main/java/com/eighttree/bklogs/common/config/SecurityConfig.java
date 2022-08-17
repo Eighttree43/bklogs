@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.FilterInvocationSecurityMetadataSource;
 import org.springframework.security.web.access.intercept.FilterSecurityInterceptor;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import javax.annotation.Resource;
@@ -35,6 +36,8 @@ public class SecurityConfig implements WebMvcConfigurer {
     AuthenticationEntryPointImpl authenticationEntryPoint;
     @Resource
     AccessDeniedHandlerImpl accessDeniedHandler;
+    @Resource
+    JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter;
 
     @Bean
     public FilterInvocationSecurityMetadataSource securityMetadataSource() {
@@ -89,6 +92,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                 .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
+                .addFilterBefore(jwtAuthenticationTokenFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 

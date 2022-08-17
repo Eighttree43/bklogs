@@ -26,6 +26,7 @@ public class AuthenticationEntryPointImpl extends ApiResult implements Authentic
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
         response.setContentType(CommonConst.APPLICATION_JSON);
         log.error(authException.getMessage());
+        authException.printStackTrace();
         response.getWriter().write(JSON.toJSONString(failure(ApiResultCode.UN_LOGIN.getStatus(), ApiResultCode.UN_LOGIN.getDesc(), authException.getMessage())));
     }
 }
