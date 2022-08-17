@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.common.util;
+package com.eighttree.bklogs.common.enums;
 
 import lombok.Getter;
 
@@ -14,7 +14,11 @@ public enum ApiResultCode {
     /**
      * 失败
      */
-    FAILED(-1, "请求失败");
+    FAILED(-1, "请求失败"),
+    /**
+     * 未登录
+     */
+    UN_LOGIN(-2, "未登录");
 
     /**
      * 状态码

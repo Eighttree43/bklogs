@@ -1,5 +1,7 @@
 package com.eighttree.bklogs.common.util;
 
+import com.eighttree.bklogs.common.enums.ApiResultCode;
+
 /**
  * @author 八棵树
  */

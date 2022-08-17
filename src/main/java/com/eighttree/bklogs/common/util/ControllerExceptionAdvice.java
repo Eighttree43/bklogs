@@ -1,5 +1,6 @@
 package com.eighttree.bklogs.common.util;
 
+import com.eighttree.bklogs.common.enums.ApiResultCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.BindException;
 import org.springframework.validation.ObjectError;

@@ -2,6 +2,7 @@ package com.eighttree.bklogs.common.handler;
 
 import com.alibaba.fastjson.JSON;
 import com.eighttree.bklogs.common.constant.CommonConst;
+import com.eighttree.bklogs.common.enums.ApiResultCode;
 import com.eighttree.bklogs.common.util.ApiResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.AuthenticationException;
@@ -25,6 +26,6 @@ public class AuthenticationEntryPointImpl extends ApiResult implements Authentic
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
         response.setContentType(CommonConst.APPLICATION_JSON);
         log.error(authException.getMessage());
-        response.getWriter().write(JSON.toJSONString(failure(authException.getMessage())));
+        response.getWriter().write(JSON.toJSONString(failure(ApiResultCode.UN_LOGIN.getStatus(), ApiResultCode.UN_LOGIN.getDesc(), authException.getMessage())));
     }
 }
