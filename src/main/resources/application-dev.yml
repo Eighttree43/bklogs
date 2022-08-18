@@ -21,6 +21,10 @@ spring:
       # 数据库连接超时时间,默认30秒，即30000
       connection-timeout: 30000
       connection-test-query: SELECT 1
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher

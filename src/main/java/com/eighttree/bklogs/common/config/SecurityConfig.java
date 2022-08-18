@@ -2,6 +2,7 @@ package com.eighttree.bklogs.common.config;
 
 
 import com.eighttree.bklogs.common.handler.*;
+import com.eighttree.bklogs.redis.service.RedisService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.access.AccessDecisionManager;
@@ -37,6 +38,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     AccessDeniedHandlerImpl accessDeniedHandler;
     @Resource
     JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter;
+    @Resource
+    RedisService redisService;
 
     @Bean
     public FilterInvocationSecurityMetadataSource securityMetadataSource() {
@@ -93,11 +96,12 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
      * 自定义登录过滤器
      */
     private Filter loginFilter() throws Exception {
-        UsernamePasswordAuthenticationFilter filter = new AdminUsernamePasswordCaptchaAuthenticationFilter();
+        AdminUsernamePasswordCaptchaAuthenticationFilter filter = new AdminUsernamePasswordCaptchaAuthenticationFilter();
         filter.setAuthenticationSuccessHandler(authenticationSuccessHandler);
         filter.setAuthenticationFailureHandler(authenticationFailureHandler);
         filter.setAuthenticationManager(authenticationManager());
         filter.setFilterProcessesUrl("/login");
+        filter.setRedisService(redisService);
         return filter;
     }
 }
