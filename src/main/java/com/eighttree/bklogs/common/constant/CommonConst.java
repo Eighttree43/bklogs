@@ -6,8 +6,33 @@ package com.eighttree.bklogs.common.constant;
  * @author Eighttree
  */
 public class CommonConst {
+
     /**
      * JSON 格式
      */
     public static final String APPLICATION_JSON = "application/json;charset=utf-8";
+    /**
+     * Token密钥
+     */
+    public static final String JWT_SECRET = "www.eighttree.com";
+    /**
+     * Token过期时间 毫秒
+     */
+    public static final long EXPIRE_TIME = 20 * 60 * 60 * 1000;
+    /**
+     * 用户名
+     */
+    public static final String USERNAME = "username";
+    /**
+     * 用户id
+     */
+    public static final String USER_ID = "user_id";
+    /**
+     * 用户角色信息
+     */
+    public static final String USER_AUTHORITIES = "user_authorities";
+    /**
+     * 验证码
+     */
+    public static final String CAPTCHA_KEY = "captcha";
 }

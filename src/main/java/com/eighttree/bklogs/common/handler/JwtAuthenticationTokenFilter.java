@@ -1,5 +1,6 @@
 package com.eighttree.bklogs.common.handler;
 
+import com.eighttree.bklogs.common.constant.CommonConst;
 import com.eighttree.bklogs.common.util.TokenUtil;
 import com.eighttree.bklogs.user.dto.UserDetailDTO;
 import com.eighttree.bklogs.user.service.UserAuthService;
@@ -38,7 +39,7 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
         String username;
         try {
             Claims claims = TokenUtil.paresJwt(token);
-            username = (String) claims.get(TokenUtil.USERNAME);
+            username = (String) claims.get(CommonConst.USERNAME);
         } catch (Exception e) {
             e.printStackTrace();
             filterChain.doFilter(request, response);
