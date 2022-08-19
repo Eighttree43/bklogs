@@ -100,7 +100,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         filter.setAuthenticationSuccessHandler(authenticationSuccessHandler);
         filter.setAuthenticationFailureHandler(authenticationFailureHandler);
         filter.setAuthenticationManager(authenticationManager());
-        filter.setFilterProcessesUrl("/login");
+        filter.setFilterProcessesUrl("/login/login");
         filter.setRedisService(redisService);
         return filter;
     }
