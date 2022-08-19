@@ -34,9 +34,13 @@ public class CommonConst {
     /**
      * 验证码值
      */
-    public static final String CAPTCHA_CODE = "captcha_code";
+    public static final String CAPTCHA_CODE = "captcha_code:";
     /**
      * 验证码id
      */
     public static final String CAPTCHA_ID = "captcha_id";
+    /**
+     * 登录的用户
+     */
+    public static final String USER_DETAIL = "user_detail:";
 }

@@ -2,6 +2,7 @@ package com.eighttree.bklogs.captcha.controller;
 
 import com.eighttree.bklogs.captcha.entity.Captcha;
 import com.eighttree.bklogs.captcha.service.CaptchaService;
+import com.eighttree.bklogs.common.constant.CommonConst;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,7 +26,7 @@ public class CaptchaController {
     public void captcha(String uuid, HttpServletResponse response) throws Exception {
         Captcha captcha = captchaService.generateCaptcha();
         //设置cookie
-        Cookie cookie = new Cookie("captcha_id", captcha.getUuid());
+        Cookie cookie = new Cookie(CommonConst.CAPTCHA_ID, captcha.getUuid());
         response.addCookie(cookie);
         //传输图片
         ServletOutputStream out = response.getOutputStream();

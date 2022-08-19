@@ -16,31 +16,35 @@ import java.util.concurrent.TimeUnit;
  **/
 @Service
 public class RedisServiceImpl<T> implements RedisService<T> {
+    /**
+     * redis key前缀（无特殊含义，仅仅为了区分）
+     */
+    public static final String REDIS_PRE = "bklogs:";
     @Resource
     private RedisTemplate<String, T> redisTemplate;
 
     @Override
     public void set(String key, T value) {
-        this.redisTemplate.opsForValue().set(key, value);
+        this.redisTemplate.opsForValue().set(REDIS_PRE + key, value);
     }
 
     @Override
     public void set(String key, T value, long timeout, TimeUnit unit) {
-        this.redisTemplate.opsForValue().set(key, value, timeout, unit);
+        this.redisTemplate.opsForValue().set(REDIS_PRE + key, value, timeout, unit);
     }
 
     @Override
     public T get(String key) {
-        return this.redisTemplate.opsForValue().get(key);
+        return this.redisTemplate.opsForValue().get(REDIS_PRE + key);
     }
 
     @Override
     public Boolean hasKey(String key) {
-        return this.redisTemplate.hasKey(key);
+        return this.redisTemplate.hasKey(REDIS_PRE + key);
     }
 
     @Override
     public void delete(String key) {
-        this.redisTemplate.delete(key);
+        this.redisTemplate.delete(REDIS_PRE + key);
     }
 }

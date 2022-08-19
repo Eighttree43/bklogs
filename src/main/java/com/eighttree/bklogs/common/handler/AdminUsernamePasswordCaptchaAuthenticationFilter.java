@@ -24,7 +24,7 @@ public class AdminUsernamePasswordCaptchaAuthenticationFilter extends UsernamePa
     @Override
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) {
         //用户输入的验证码值
-        String captcha = request.getParameter(CommonConst.CAPTCHA_CODE);
+        String captcha = request.getParameter("captcha");
         //验证码id
         String captchaId = getCaptchaId(request);
 
@@ -39,12 +39,7 @@ public class AdminUsernamePasswordCaptchaAuthenticationFilter extends UsernamePa
             throw new AuthenticationServiceException("验证码错误");
         }
 
-        try {
-            return super.attemptAuthentication(request, response);
-        } finally {
-            //验证码只能验证一次
-            redisService.delete(CommonConst.CAPTCHA_CODE + captchaId);
-        }
+        return super.attemptAuthentication(request, response);
     }
 
     /**

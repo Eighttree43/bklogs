@@ -2,8 +2,8 @@ package com.eighttree.bklogs.common.handler;
 
 import com.eighttree.bklogs.common.constant.CommonConst;
 import com.eighttree.bklogs.common.util.TokenUtil;
+import com.eighttree.bklogs.redis.service.RedisService;
 import com.eighttree.bklogs.user.dto.UserDetailDTO;
-import com.eighttree.bklogs.user.service.UserAuthService;
 import io.jsonwebtoken.Claims;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,7 +26,7 @@ import java.io.IOException;
 @Component
 public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
     @Resource
-    UserAuthService userAuthService;
+    RedisService<UserDetailDTO> redisService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -46,7 +46,11 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
             return;
         }
 
-        UserDetailDTO user = this.userAuthService.getUserDetailByUsername(username);
+        UserDetailDTO user = this.redisService.get(CommonConst.USER_DETAIL + username);
+        if (user == null) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authenticationToken);
