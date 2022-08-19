@@ -32,7 +32,11 @@ public class CommonConst {
      */
     public static final String USER_AUTHORITIES = "user_authorities";
     /**
-     * 验证码
+     * 验证码值
      */
-    public static final String CAPTCHA_KEY = "captcha";
+    public static final String CAPTCHA_CODE = "captcha_code";
+    /**
+     * 验证码id
+     */
+    public static final String CAPTCHA_ID = "captcha_id";
 }

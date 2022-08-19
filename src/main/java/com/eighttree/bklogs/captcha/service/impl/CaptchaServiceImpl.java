@@ -5,10 +5,12 @@ import cn.hutool.captcha.LineCaptcha;
 import cn.hutool.core.util.IdUtil;
 import com.eighttree.bklogs.captcha.entity.Captcha;
 import com.eighttree.bklogs.captcha.service.CaptchaService;
+import com.eighttree.bklogs.common.constant.CommonConst;
 import com.eighttree.bklogs.redis.service.RedisService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author Eighttree
@@ -21,10 +23,14 @@ public class CaptchaServiceImpl implements CaptchaService {
     @Override
     public Captcha generateCaptcha() {
         Captcha captcha = new Captcha();
+        //生成验证码id
         captcha.setUuid(IdUtil.simpleUUID());
+        //获取验证码
         LineCaptcha lineCaptcha = CaptchaUtil.createLineCaptcha(400, 100);
+        //图片
         captcha.setImage(lineCaptcha.getImage());
-        redisService.set(captcha.getUuid(), lineCaptcha.getCode());
+        //将验证码id作为key，内容作为value存入redis中
+        redisService.set(CommonConst.CAPTCHA_CODE + captcha.getUuid(), lineCaptcha.getCode(), 1, TimeUnit.MINUTES);
         return captcha;
     }
 }
