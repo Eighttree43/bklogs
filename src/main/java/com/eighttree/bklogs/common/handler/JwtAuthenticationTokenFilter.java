@@ -46,13 +46,14 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
             return;
         }
         log.debug("进行token校验");
-        String token = request.getHeader("Authorization").split(" ")[1];
+        String token = request.getHeader("Authorization");
         //token为空直接放行
         if (!StringUtils.hasText(token)) {
             log.debug("token为空");
             filterChain.doFilter(request, response);
             return;
         }
+        token = token.split(" ")[1];
         String username;
         try {
             Claims claims = TokenUtil.paresJwt(token);
