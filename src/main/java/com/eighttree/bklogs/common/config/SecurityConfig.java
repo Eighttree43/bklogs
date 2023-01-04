@@ -1,7 +1,14 @@
 package com.eighttree.bklogs.common.config;
 
 
-import com.eighttree.bklogs.common.handler.*;
+import com.eighttree.bklogs.common.handler.AccessDecisionManagerImpl;
+import com.eighttree.bklogs.common.handler.AccessDeniedHandlerImpl;
+import com.eighttree.bklogs.common.handler.AdminUsernamePasswordCaptchaAuthenticationFilter;
+import com.eighttree.bklogs.common.handler.AuthenticationEntryPointImpl;
+import com.eighttree.bklogs.common.handler.AuthenticationFailHandlerImpl;
+import com.eighttree.bklogs.common.handler.AuthenticationSuccessHandlerImpl;
+import com.eighttree.bklogs.common.handler.FilterInvocationSecurityMetadataSourceImpl;
+import com.eighttree.bklogs.common.handler.JwtAuthenticationTokenFilter;
 import com.eighttree.bklogs.redis.service.RedisService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -70,7 +77,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         http
                 //授权配置
                 .authorizeRequests().withObjectPostProcessor(new ObjectPostProcessor<FilterSecurityInterceptor>() {
-
                     @Override
                     public <O extends FilterSecurityInterceptor> O postProcess(O object) {
                         object.setSecurityMetadataSource(securityMetadataSource());
@@ -100,6 +106,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         filter.setAuthenticationSuccessHandler(authenticationSuccessHandler);
         filter.setAuthenticationFailureHandler(authenticationFailureHandler);
         filter.setAuthenticationManager(authenticationManager());
+        filter.setFilterProcessesUrl("/login/login");
         filter.setFilterProcessesUrl("/login/login");
         filter.setRedisService(redisService);
         return filter;

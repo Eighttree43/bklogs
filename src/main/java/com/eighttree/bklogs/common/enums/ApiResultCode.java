@@ -14,7 +14,7 @@ public enum ApiResultCode {
     /**
      * 失败
      */
-    FAILED(-1, "请求失败"),
+    FAILED(-1, "服务器内部错误"),
     /**
      * 未登录
      */

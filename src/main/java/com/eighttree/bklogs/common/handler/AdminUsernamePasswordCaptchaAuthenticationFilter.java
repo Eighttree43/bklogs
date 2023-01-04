@@ -38,7 +38,8 @@ public class AdminUsernamePasswordCaptchaAuthenticationFilter extends UsernamePa
 
             throw new AuthenticationServiceException("验证码错误");
         }
-
+        //无论有没有验证成功，都要删除验证码
+        redisService.delete(CommonConst.CAPTCHA_CODE + captchaId);
         return super.attemptAuthentication(request, response);
     }
 

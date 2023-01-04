@@ -7,6 +7,7 @@ import com.eighttree.bklogs.captcha.entity.Captcha;
 import com.eighttree.bklogs.captcha.service.CaptchaService;
 import com.eighttree.bklogs.common.constant.CommonConst;
 import com.eighttree.bklogs.redis.service.RedisService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -15,6 +16,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * @author Eighttree
  */
+@Slf4j
 @Service
 public class CaptchaServiceImpl implements CaptchaService {
     @Resource
@@ -29,6 +31,7 @@ public class CaptchaServiceImpl implements CaptchaService {
         LineCaptcha lineCaptcha = CaptchaUtil.createLineCaptcha(400, 100);
         //图片
         captcha.setImage(lineCaptcha.getImage());
+        log.debug("验证码生成成功-----> {}", lineCaptcha.getCode());
         //将验证码id作为key，内容作为value存入redis中
         redisService.set(CommonConst.CAPTCHA_CODE + captcha.getUuid(), lineCaptcha.getCode(), 1, TimeUnit.MINUTES);
         return captcha;

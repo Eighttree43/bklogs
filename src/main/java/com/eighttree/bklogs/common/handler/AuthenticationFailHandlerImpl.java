@@ -2,7 +2,7 @@ package com.eighttree.bklogs.common.handler;
 
 import com.alibaba.fastjson.JSON;
 import com.eighttree.bklogs.common.constant.CommonConst;
-import com.eighttree.bklogs.common.util.ApiResult;
+import com.eighttree.bklogs.common.util.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
@@ -20,12 +20,11 @@ import java.io.IOException;
  */
 @Component
 @Slf4j
-public class AuthenticationFailHandlerImpl extends ApiResult
-        implements AuthenticationFailureHandler {
+public class AuthenticationFailHandlerImpl implements AuthenticationFailureHandler {
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) throws IOException, ServletException {
         response.setContentType(CommonConst.APPLICATION_JSON);
         log.error(exception.getMessage());
-        response.getWriter().write(JSON.toJSONString(failure(exception.getMessage())));
+        response.getWriter().write(JSON.toJSONString(Result.error(exception.getMessage())));
     }
 }

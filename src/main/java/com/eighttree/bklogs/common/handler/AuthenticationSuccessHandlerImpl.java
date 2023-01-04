@@ -2,7 +2,7 @@ package com.eighttree.bklogs.common.handler;
 
 import com.alibaba.fastjson.JSON;
 import com.eighttree.bklogs.common.constant.CommonConst;
-import com.eighttree.bklogs.common.util.ApiResult;
+import com.eighttree.bklogs.common.util.Result;
 import com.eighttree.bklogs.common.util.TokenUtil;
 import com.eighttree.bklogs.redis.service.RedisService;
 import com.eighttree.bklogs.user.dto.UserDetailDTO;
@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
  * @author Eighttree
  */
 @Component
-public class AuthenticationSuccessHandlerImpl extends ApiResult implements AuthenticationSuccessHandler {
+public class AuthenticationSuccessHandlerImpl implements AuthenticationSuccessHandler {
     @Resource
     RedisService<UserDetailDTO> redisService;
 
@@ -39,6 +39,6 @@ public class AuthenticationSuccessHandlerImpl extends ApiResult implements Authe
         //将用户信息存入redis中
         redisService.set(CommonConst.USER_DETAIL + userDetailDTO.getUsername(), userDetailDTO, 1, TimeUnit.DAYS);
         response.setContentType(CommonConst.APPLICATION_JSON);
-        response.getWriter().write(JSON.toJSONString(success(map)));
+        response.getWriter().write(JSON.toJSONString(Result.ok(map)));
     }
 }

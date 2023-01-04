@@ -1,5 +1,5 @@
 server:
-  port: 9081
+  port: 9082
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -24,7 +24,7 @@ spring:
   redis:
     host: 127.0.0.1
     port: 6379
-    database: 0
+    database: 2
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher

@@ -43,4 +43,14 @@ public class CommonConst {
      * 登录的用户
      */
     public static final String USER_DETAIL = "user_detail:";
+    /**
+     * 请求失败状态值
+     */
+    public static final Integer SC_INTERNAL_SERVER_ERROR_500 = 500;
+    /**
+     * 请求成功状态值
+     */
+    public static final Integer SC_OK_200 = 200;
+
+    public static final Integer SC_JEECG_NO_AUTHZ = 510;
 }
