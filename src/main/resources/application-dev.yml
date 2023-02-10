@@ -29,5 +29,7 @@ spring:
     pathmatch:
       matching-strategy: ant_path_matcher
 mybatis-plus:
-  mapper-locations: classpath*:mapper/**/*.xml
+  #xml扫描
+  mapper-locations: com/eighttree/**/*/dao*.xml
+  #实体扫描，多个package用逗号或者分号分隔
   type-aliases-package: com.eighttree.**.*.entity

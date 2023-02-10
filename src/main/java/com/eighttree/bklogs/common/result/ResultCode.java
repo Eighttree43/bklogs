@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.common.enums;
+package com.eighttree.bklogs.common.result;
 
 import lombok.Getter;
 
@@ -6,15 +6,15 @@ import lombok.Getter;
  * @author 八棵树
  */
 @Getter
-public enum ApiResultCode {
+public enum ResultCode {
     /**
      * 成功
      */
-    SUCCESS(0, "请求成功"),
+    SUCCESS(200, "请求成功"),
     /**
      * 失败
      */
-    FAILED(-1, "服务器内部错误"),
+    FAILED(500, "服务器内部错误"),
     /**
      * 未登录
      */
@@ -27,14 +27,14 @@ public enum ApiResultCode {
     /**
      * 状态码
      */
-    private final int status;
+    private final int code;
     /**
      * 描述
      */
-    private final String desc;
+    private final String message;
 
-    ApiResultCode(int status, String desc) {
-        this.status = status;
-        this.desc = desc;
+    ResultCode(int code, String message) {
+        this.code = code;
+        this.message = message;
     }
 }
