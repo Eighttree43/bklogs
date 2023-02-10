@@ -1,0 +1,55 @@
+package com.eighttree.bklogs.user.entity;
+
+
+import com.baomidou.mybatisplus.extension.activerecord.Model;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ * (UserAuth)表实体类
+ *
+ * @author zzh
+ * @since 2023-02-10 17:08:08
+ */
+@Data
+@EqualsAndHashCode(callSuper = false)
+public class UserAuth extends Model<UserAuth> {
+    /**
+     * 主键id
+     */
+    private Long id;
+    /**
+     * 账户
+     */
+    private String username;
+    /**
+     * 真实姓名
+     */
+    private String realName;
+    /**
+     * 密码
+     */
+    private String password;
+    /**
+     * 创建时间
+     */
+    private Date createTime;
+    /**
+     * 更新时间
+     */
+    private Date updateTime;
+
+    /**
+     * 获取主键值
+     *
+     * @return 主键值
+     */
+    @Override
+    public Serializable pkVal() {
+        return this.id;
+    }
+}
+

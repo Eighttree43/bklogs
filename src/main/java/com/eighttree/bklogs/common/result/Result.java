@@ -46,6 +46,9 @@ public class Result<T> {
         return new Result<>(true, message, ResultCode.SUCCESS.getCode(), null);
     }
 
+    public static <T> Result<T> success() {
+        return new Result<>(true, ResultCode.SUCCESS.getMessage(), ResultCode.SUCCESS.getCode(), null);
+    }
 
     public static <T> Result<T> success(T data) {
         return new Result<>(true, ResultCode.SUCCESS.getMessage(), ResultCode.SUCCESS.getCode(), data);
@@ -67,6 +70,9 @@ public class Result<T> {
         return new Result<>(false, message, ResultCode.FAILED.getCode(), null);
     }
 
+    public static <T> Result<T> failed() {
+        return new Result<>(false, ResultCode.FAILED.getMessage(), ResultCode.FAILED.getCode(), null);
+    }
 
     public static <T> Result<T> failed(T data) {
         return new Result<>(false, ResultCode.FAILED.getMessage(), ResultCode.FAILED.getCode(), data);
