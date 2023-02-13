@@ -1,9 +1,9 @@
-package com.eighttree.bklogs.user.controller;
+package com.eighttree.bklogs.auth.controller;
 
 
-import cn.dev33.satoken.stp.StpUtil;
+import com.eighttree.bklogs.auth.entity.UserAuth;
+import com.eighttree.bklogs.auth.service.UserAuthService;
 import com.eighttree.bklogs.common.result.Result;
-import com.eighttree.bklogs.user.service.UserAuthService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -12,8 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * (UserAuth)表控制层
@@ -34,12 +32,10 @@ public class UserAuthController {
 
     @ApiOperation("登录")
     @GetMapping("/login")
-    public Result<?> login() {
-        log.debug("用户登录");
-        StpUtil.login(123456);
-        Map<String, String> map = new HashMap<>(2);
-        map.put("token", StpUtil.getTokenValue());
-        return Result.success(map);
+    public Result<?> login(String username, String password) {
+        log.debug("====用户 {} 登录====", username);
+        userAuthService.login(new UserAuth(username, password));
+        return Result.ok();
     }
 }
 

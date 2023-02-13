@@ -42,51 +42,51 @@ public class Result<T> {
         this.timestamp = System.currentTimeMillis();
     }
 
-    public static <T> Result<T> success(String message) {
+    public static <T> Result<T> ok(String message) {
         return new Result<>(true, message, ResultCode.SUCCESS.getCode(), null);
     }
 
-    public static <T> Result<T> success() {
+    public static <T> Result<T> ok() {
         return new Result<>(true, ResultCode.SUCCESS.getMessage(), ResultCode.SUCCESS.getCode(), null);
     }
 
-    public static <T> Result<T> success(T data) {
+    public static <T> Result<T> ok(T data) {
         return new Result<>(true, ResultCode.SUCCESS.getMessage(), ResultCode.SUCCESS.getCode(), data);
     }
 
-    public static <T> Result<T> success(String message, T data) {
+    public static <T> Result<T> ok(String message, T data) {
         return new Result<>(true, message, ResultCode.SUCCESS.getCode(), data);
     }
 
-    public static <T> Result<T> success(Integer code, String message, T data) {
+    public static <T> Result<T> ok(Integer code, String message, T data) {
         return new Result<>(true, message, code, data);
     }
 
-    public static <T> Result<T> success(Integer code, String message) {
+    public static <T> Result<T> ok(Integer code, String message) {
         return new Result<>(true, message, code, null);
     }
 
-    public static <T> Result<T> failed(String message) {
+    public static <T> Result<T> error(String message) {
         return new Result<>(false, message, ResultCode.FAILED.getCode(), null);
     }
 
-    public static <T> Result<T> failed() {
+    public static <T> Result<T> error() {
         return new Result<>(false, ResultCode.FAILED.getMessage(), ResultCode.FAILED.getCode(), null);
     }
 
-    public static <T> Result<T> failed(T data) {
+    public static <T> Result<T> error(T data) {
         return new Result<>(false, ResultCode.FAILED.getMessage(), ResultCode.FAILED.getCode(), data);
     }
 
-    public static <T> Result<T> failed(String message, T data) {
+    public static <T> Result<T> error(String message, T data) {
         return new Result<>(false, message, ResultCode.FAILED.getCode(), data);
     }
 
-    public static <T> Result<T> failed(Integer code, String message, T data) {
+    public static <T> Result<T> error(Integer code, String message, T data) {
         return new Result<>(false, message, code, data);
     }
 
-    public static <T> Result<T> failed(Integer code, String message) {
+    public static <T> Result<T> error(Integer code, String message) {
         return new Result<>(false, message, code, null);
     }
 }

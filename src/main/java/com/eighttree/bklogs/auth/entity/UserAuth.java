@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.user.entity;
+package com.eighttree.bklogs.auth.entity;
 
 
 import com.baomidou.mybatisplus.extension.activerecord.Model;
@@ -11,8 +11,8 @@ import java.util.Date;
 /**
  * (UserAuth)表实体类
  *
- * @author zzh
- * @since 2023-02-10 17:08:08
+ * @author Eighttree
+ * @since 2023-02-13 15:40:09
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -51,5 +51,13 @@ public class UserAuth extends Model<UserAuth> {
     public Serializable pkVal() {
         return this.id;
     }
-}
 
+    public UserAuth() {
+
+    }
+
+    public UserAuth(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+}
