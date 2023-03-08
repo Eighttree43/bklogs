@@ -27,7 +27,8 @@ public interface UserAuthService extends IService<UserAuth> {
 
     /**
      * 登出
+     * @param userAuth 用户信息
      */
-    void logout();
+    void logout(UserAuth userAuth);
 }
 

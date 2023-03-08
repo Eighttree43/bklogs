@@ -2,6 +2,8 @@ package com.eighttree.bklogs.common.result;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
@@ -11,26 +13,32 @@ import lombok.Data;
  * @since 2023年1月4日16:25:40
  */
 @Data
+@ApiModel(value = "通用返回")
 public class Result<T> {
     /**
      * 操作标识 true-成功 false-失败
      */
+    @ApiModelProperty(value = "标识", dataType = "String")
     private boolean success;
     /**
      * 描述
      */
+    @ApiModelProperty(value = "描述", dataType = "String")
     private String message;
     /**
      * 状态码
      */
+    @ApiModelProperty(value = "状态码 200-请求成功", dataType = "Number")
     private Integer code;
     /**
      * 返回数据
      */
+    @ApiModelProperty(value = "返回数据", dataType = "Object", allowEmptyValue = true)
     private T data;
     /**
      * 发生时间
      */
+    @ApiModelProperty(value = "发生时间", dataType = "String")
     @JsonSerialize(using = ToStringSerializer.class)
     private long timestamp;
 

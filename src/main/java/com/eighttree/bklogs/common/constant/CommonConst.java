@@ -19,6 +19,10 @@ public class CommonConst {
      * 用户信息key前缀
      */
     public static String USER_AUTH_INFO;
+    /**
+     * token过期时间
+     */
+    public static long TOKEN_TIME_OUT;
 
     public void setCaptchaId(String captchaId) {
         CAPTCHA_ID = captchaId;
@@ -26,5 +30,9 @@ public class CommonConst {
 
     public void setUserAuthInfo(String userAuthInfo) {
         USER_AUTH_INFO = userAuthInfo;
+    }
+
+    public void setTokenTimeOut(String tokenTimeOut) {
+        TOKEN_TIME_OUT = Long.parseLong(tokenTimeOut);
     }
 }

@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.concurrent.TimeUnit;
 
 /**
  * LoginServiceImpl 类
@@ -30,7 +31,7 @@ public class LoginServiceImpl implements LoginService {
         SaLoginModel loginModel = SaLoginModel.create();
         loginModel.setIsWriteHeader(false);
         //登录
-        StpUtil.login(userAuth.getId());
+        StpUtil.login(userAuth.getId(),CommonConst.TOKEN_TIME_OUT);
         //获取token
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
         //缓存信息
@@ -62,7 +63,7 @@ public class LoginServiceImpl implements LoginService {
      */
     private void cacheUserInfo(UserAuth userAuth) {
         log.debug("缓存用户信息::::{}", userAuth.getUsername());
-        redisService.set(CommonConst.USER_AUTH_INFO + userAuth.getId(), userAuth);
+        redisService.set(CommonConst.USER_AUTH_INFO + userAuth.getId(), userAuth,CommonConst.TOKEN_TIME_OUT, TimeUnit.SECONDS);
     }
 
     /**

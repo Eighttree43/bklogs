@@ -56,8 +56,9 @@ sa-token:
   # token名
   token-name: Authorization
 const:
-  captcha-id: CAPTCHA_ID
-  user-auth-info: USER_AUTH_INFO123
+  captcha-id: "CAPTCHA_ID"
+  user-auth-info: "USER_AUTH_INFO:"
+  token-time-out: 86400
 # swagger
 springfox:
   documentation:

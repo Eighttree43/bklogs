@@ -84,11 +84,11 @@ scanPeriod 设置监测配置文件是否有修改的时间间隔，如果没有
     <logger name="org.apache.commons" level="DEBUG"/>
     <logger name="org.mybatis" level="DEBUG"/>
     <logger name="org.apache.ibatis" level="DEBUG"/>
-    <logger name="org.apache.http" level="DEBUG"/>
-    <logger name="org.apache.kafka" level="DEBUG"/>
+<!--    <logger name="org.apache.http" level="DEBUG"/>-->
+<!--    <logger name="org.apache.kafka" level="DEBUG"/>-->
 
 
-    <root level="DEBUG"><!--通过level指定全局日志级别 -->
+    <root level="INFO"><!--通过level指定全局日志级别 -->
         <appender-ref ref="STDOUT"/>
         <appender-ref ref="NORMAL_LOG"/>
         <appender-ref ref="ERROR_LOG"/>

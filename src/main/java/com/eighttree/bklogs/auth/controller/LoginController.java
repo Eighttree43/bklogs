@@ -3,6 +3,7 @@ package com.eighttree.bklogs.auth.controller;
 
 import com.eighttree.bklogs.auth.entity.UserAuth;
 import com.eighttree.bklogs.auth.service.UserAuthService;
+import com.eighttree.bklogs.auth.util.UserAuthUtil;
 import com.eighttree.bklogs.captcha.entity.Captcha;
 import com.eighttree.bklogs.captcha.service.CaptchaService;
 import com.eighttree.bklogs.common.constant.CommonConst;
@@ -71,7 +72,9 @@ public class LoginController {
     @ApiOperation("登出")
     @GetMapping("/logout")
     public Result<?> logout() {
-        this.userAuthService.logout();
+        UserAuth userAuth = UserAuthUtil.getUserAuth();
+        log.debug("====用户 {} 登出====", userAuth.getUsername());
+        this.userAuthService.logout(userAuth);
         return Result.ok();
     }
 
