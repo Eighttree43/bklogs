@@ -14,7 +14,20 @@ public interface UserAuthService extends IService<UserAuth> {
      * 登录
      *
      * @param userAuth 用户信息
+     * @return token
      */
-    void login(UserAuth userAuth);
+    String login(UserAuth userAuth);
+
+    /**
+     * 注册账号
+     *
+     * @param userAuth 用户信息
+     */
+    void register(UserAuth userAuth);
+
+    /**
+     * 登出
+     */
+    void logout();
 }
 

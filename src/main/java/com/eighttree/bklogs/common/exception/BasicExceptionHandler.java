@@ -22,8 +22,9 @@ public class BasicExceptionHandler {
         return Result.error("服务器异常");
     }
 
-    @ExceptionHandler(value = CustomMessageException.class)
-    public Result<?> resolverCustomMessageException(CustomMessageException e) {
+    @ExceptionHandler(value = CustomException.class)
+    public Result<?> resolverCustomMessageException(CustomException e) {
+        e.printStackTrace();
         return Result.error(e.getMessage());
     }
 

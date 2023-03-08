@@ -33,7 +33,7 @@ public class CaptchaServiceImpl implements CaptchaService {
         captcha.setImage(lineCaptcha.getImage());
         log.debug("验证码生成成功-----> {}", lineCaptcha.getCode());
         //将验证码id作为key，内容作为value存入redis中
-        redisService.set(CommonConst.CAPTCHA_CODE + captcha.getUuid(), lineCaptcha.getCode(), 1, TimeUnit.MINUTES);
+        redisService.set(CommonConst.CAPTCHA_ID + captcha.getUuid(), lineCaptcha.getCode(), 1, TimeUnit.MINUTES);
         return captcha;
     }
 }

@@ -1,7 +1,10 @@
 package com.eighttree.bklogs.auth.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
+import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -16,19 +19,17 @@ import java.util.Date;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
+@ApiModel(value = "UserAuth", description = "用户信息")
 public class UserAuth extends Model<UserAuth> {
     /**
      * 主键id
      */
+    @TableId(type = IdType.AUTO)
     private Long id;
     /**
      * 账户
      */
     private String username;
-    /**
-     * 真实姓名
-     */
-    private String realName;
     /**
      * 密码
      */
