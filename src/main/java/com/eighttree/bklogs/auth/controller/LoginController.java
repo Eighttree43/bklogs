@@ -53,7 +53,7 @@ public class LoginController {
     public Result<?> login(String username, String password) {
         log.debug("====用户 {} 登录====", username);
         Map<String, String> map = new HashMap<>(1);
-        map.put("token", userAuthService.login(new UserAuth(username, password)));
+        map.put("token", "Bearer " + userAuthService.login(new UserAuth(username, password)));
         return Result.ok(map);
     }
 

@@ -84,6 +84,8 @@ public class OpenAiChatServiceImpl extends ServiceImpl<OpenAiChatDao, OpenAiChat
         chatContent.setRole(message.getRole());
         chatContent.setCreateUser(userAuth.getId());
         chatContent.setCreateTime(new Date());
+        this.openAiChatContentDao.insert(chatContent);
+
         return sentChat(userAuth, request, openAiChat.getId());
     }
 
@@ -96,6 +98,14 @@ public class OpenAiChatServiceImpl extends ServiceImpl<OpenAiChatDao, OpenAiChat
         ChatMessage chatMessage = new ChatMessage(USER, message);
         text.add(chatMessage);
         CHAT_ROOM.put(userAuth.getUsername(), text);
+        OpenAiChatContent chatContent = new OpenAiChatContent();
+        chatContent.setChatId(chatId);
+        chatContent.setContent(message);
+        chatContent.setRole(USER);
+        chatContent.setCreateUser(userAuth.getId());
+        chatContent.setCreateTime(new Date());
+        this.openAiChatContentDao.insert(chatContent);
+
         ChatCompletionRequest request = createChatCompletionRequest(userAuth, text);
         return sentChat(userAuth, request, chatId);
     }
@@ -132,6 +142,13 @@ public class OpenAiChatServiceImpl extends ServiceImpl<OpenAiChatDao, OpenAiChat
     }
 
     private ChatCompletionRequest createChatCompletionRequest(UserAuth userAuth, List<ChatMessage> messages) {
-        return ChatCompletionRequest.builder().model("gpt-3.5-turbo").n(1).user(userAuth.getUsername()).messages(messages).build();
+        return ChatCompletionRequest.builder()
+                .model("gpt-3.5-turbo")
+                .temperature(0.4)
+                .presencePenalty(0.0)
+                .frequencyPenalty(0.0)
+                .n(1)
+                .user(userAuth.getUsername())
+                .messages(messages).build();
     }
 }

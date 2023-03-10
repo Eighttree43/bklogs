@@ -21,7 +21,7 @@
     </insert>
     <!-- 批量插入或按主键更新 -->
     <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
-        insert into bklogs.open_ai_chat_content(chat_id, role, content, create_time, create_user)
+        insert into open_ai_chat_content(chat_id, role, content, create_time, create_user)
         values
         <foreach collection="entities" item="entity" separator=",">
             (#{entity.chatId}, #{entity.role}, #{entity.content}, #{entity.createTime}, #{entity.createUser})

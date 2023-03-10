@@ -29,7 +29,7 @@ public class OpenAiChatController {
     @Resource
     OpenAiChatService openAiChatService;
 
-    @ApiOperation("创建聊天")
+    @ApiOperation("创建聊天室")
     @GetMapping("/createChat")
     public Result<?> createChat(String message) {
         UserAuth userAuth = UserAuthUtil.getUserAuth();

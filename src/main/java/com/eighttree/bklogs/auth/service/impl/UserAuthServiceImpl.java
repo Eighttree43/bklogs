@@ -45,7 +45,7 @@ public class UserAuthServiceImpl extends ServiceImpl<UserAuthDao, UserAuth> impl
         userAuth = this.userAuthDao.selectOne(wrapper);
         CustomException.throwBy(ObjectUtil.isNull(userAuth), "用户不存在");
         password = SecureUtil.sha256(password);
-        CustomException.throwBy(ObjectUtil.equal(password, userAuth.getPassword()), "用户密码错误");
+        CustomException.throwBy(!ObjectUtil.equal(password, userAuth.getPassword()), "用户密码错误");
 
         return this.loginService.login(userAuth);
     }
