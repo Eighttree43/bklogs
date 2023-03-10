@@ -47,8 +47,7 @@ public class UserAuthServiceImpl extends ServiceImpl<UserAuthDao, UserAuth> impl
         password = SecureUtil.sha256(password);
         CustomException.throwBy(ObjectUtil.equal(password, userAuth.getPassword()), "用户密码错误");
 
-        String token = this.loginService.login(userAuth);
-        return token;
+        return this.loginService.login(userAuth);
     }
 
     @Override

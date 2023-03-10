@@ -59,6 +59,7 @@ const:
   captcha-id: "CAPTCHA_ID"
   user-auth-info: "USER_AUTH_INFO:"
   token-time-out: 86400
+  open-ai-api-key: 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
 # swagger
 springfox:
   documentation:

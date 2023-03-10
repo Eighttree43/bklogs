@@ -23,6 +23,10 @@ public class CommonConst {
      * token过期时间
      */
     public static long TOKEN_TIME_OUT;
+    /**
+     * chatGPT 私钥
+     */
+    public static String OPENAI_API_KEY;
 
     public void setCaptchaId(String captchaId) {
         CAPTCHA_ID = captchaId;
@@ -34,5 +38,9 @@ public class CommonConst {
 
     public void setTokenTimeOut(String tokenTimeOut) {
         TOKEN_TIME_OUT = Long.parseLong(tokenTimeOut);
+    }
+
+    public void setOpenaiApiKey(String openaiApiKey) {
+        OPENAI_API_KEY = openaiApiKey;
     }
 }
