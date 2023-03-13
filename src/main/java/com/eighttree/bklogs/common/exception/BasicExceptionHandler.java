@@ -1,6 +1,5 @@
 package com.eighttree.bklogs.common.exception;
 
-import cn.dev33.satoken.exception.NotLoginException;
 import com.eighttree.bklogs.common.result.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,11 +25,5 @@ public class BasicExceptionHandler {
     public Result<?> resolverCustomMessageException(CustomException e) {
         e.printStackTrace();
         return Result.error(e.getMessage());
-    }
-
-    @ExceptionHandler(value = NotLoginException.class)
-    public Result<?> resolveNotLoginException(NotLoginException e) {
-        e.printStackTrace();
-        return Result.error("用户未登录");
     }
 }

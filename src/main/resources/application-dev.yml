@@ -1,5 +1,8 @@
 server:
   port: 9082
+  reactive:
+    session:
+      timeout: 600s
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver

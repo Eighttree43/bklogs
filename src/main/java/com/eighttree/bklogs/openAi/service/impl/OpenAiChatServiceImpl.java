@@ -1,20 +1,21 @@
 package com.eighttree.bklogs.openAi.service.impl;
 
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.eighttree.bklogs.auth.entity.UserAuth;
-import com.eighttree.bklogs.common.constant.CommonConst;
 import com.eighttree.bklogs.common.exception.CustomException;
-import com.eighttree.bklogs.openAi.dao.OpenAiChatContentDao;
 import com.eighttree.bklogs.openAi.dao.OpenAiChatDao;
 import com.eighttree.bklogs.openAi.entity.OpenAiChat;
 import com.eighttree.bklogs.openAi.entity.OpenAiChatContent;
+import com.eighttree.bklogs.openAi.eum.ChatGPTRoleEum;
+import com.eighttree.bklogs.openAi.service.OpenAiChatContentService;
 import com.eighttree.bklogs.openAi.service.OpenAiChatService;
-import com.theokanning.openai.completion.chat.ChatCompletionChoice;
+import com.eighttree.bklogs.openAi.service.OpenAiContentService;
+import com.eighttree.bklogs.openAi.util.ChatGPTUtil;
 import com.theokanning.openai.completion.chat.ChatCompletionRequest;
-import com.theokanning.openai.completion.chat.ChatCompletionResult;
 import com.theokanning.openai.completion.chat.ChatMessage;
-import com.theokanning.openai.service.OpenAiService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,118 +38,92 @@ public class OpenAiChatServiceImpl extends ServiceImpl<OpenAiChatDao, OpenAiChat
     @Resource
     OpenAiChatDao openAiChatDao;
     @Resource
-    OpenAiChatContentDao openAiChatContentDao;
-    private final static String SYSTEM = "system";
-    private final static String USER = "user";
-    private final static String ASSISTANT = "assistant";
-    private final OpenAiService openAiService = new OpenAiService(CommonConst.OPENAI_API_KEY);
-
-    private final static Map<String, List<ChatMessage>> CHAT_ROOM = new HashMap<>();
+    OpenAiChatContentService openAiChatContentService;
+    @Resource
+    OpenAiContentService openAiContentService;
+    private final static Map<Long, List<ChatMessage>> CHAT_ROOM = new HashMap<>();
 
     private void init(UserAuth userAuth) {
-        List<OpenAiChat> chats = this.getChat(userAuth);
-        CustomException.throwBy(chats == null, "请先创建聊天室");
-
-        LambdaQueryWrapper<OpenAiChatContent> wrapper2 = new LambdaQueryWrapper<>();
-        wrapper2.eq(OpenAiChatContent::getChatId, chats.get(0).getId());
-        List<OpenAiChatContent> chatContents = this.openAiChatContentDao.selectList(wrapper2);
+        OpenAiChat chat = this.getChat(userAuth);
+        CustomException.throwBy(chat == null, "请先创建聊天室");
+        List<OpenAiChatContent> chatContents = this.openAiChatContentService.getChatContent(userAuth, chat.getId());
         List<ChatMessage> text = new ArrayList<>(chatContents.size());
 
         for (OpenAiChatContent chatContent : chatContents) {
             ChatMessage chatMessage = new ChatMessage(chatContent.getRole(), chatContent.getContent());
             text.add(chatMessage);
         }
-        CHAT_ROOM.put(userAuth.getUsername(), text);
+        CHAT_ROOM.put(chat.getId(), text);
     }
 
     @Override
-    public List<String> createChat(UserAuth userAuth, String system) {
-        List<ChatMessage> text = new ArrayList<>();
-        ChatMessage message = new ChatMessage(SYSTEM, system);
-        text.add(message);
-        CHAT_ROOM.put(userAuth.getUsername(), text);
-        ChatCompletionRequest request = createChatCompletionRequest(userAuth, text);
-
+    public void createChat(UserAuth userAuth, String name) {
         OpenAiChat openAiChat = new OpenAiChat();
-        openAiChat.setName(userAuth.getUsername() + "的聊天室");
+        openAiChat.setName(name);
         openAiChat.setState(1);
         openAiChat.setCreateTime(new Date());
         openAiChat.setCreateUser(userAuth.getId());
         openAiChat.setUpdateTime(new Date());
         openAiChat.setUpdateUser(userAuth.getId());
-
+        //创建前的检查
+        createChatCheck(userAuth, openAiChat);
         this.openAiChatDao.insert(openAiChat);
-        OpenAiChatContent chatContent = new OpenAiChatContent();
-        chatContent.setChatId(openAiChat.getId());
-        chatContent.setContent(message.getContent());
-        chatContent.setRole(message.getRole());
-        chatContent.setCreateUser(userAuth.getId());
-        chatContent.setCreateTime(new Date());
-        this.openAiChatContentDao.insert(chatContent);
+    }
 
-        return sentChat(userAuth, request, openAiChat.getId());
+    private void createChatCheck(UserAuth userAuth, OpenAiChat openAiChat) {
+        CustomException.throwBy(openAiChat.getCreateUser() != 1, "没有权限");
+        CustomException.throwBy(ObjectUtil.isNotEmpty(getChat(userAuth)), "已存在激活的聊天室");
     }
 
     @Override
-    public List<String> sentMessage(UserAuth userAuth, String message, Long chatId) {
-        if (!CHAT_ROOM.containsKey(userAuth.getUsername())) {
+    public List<String> sentMessageWithChat(UserAuth userAuth, String message, Long chatId) {
+        if (!CHAT_ROOM.containsKey(chatId)) {
+            //初始化聊天记录
             init(userAuth);
         }
-        List<ChatMessage> text = CHAT_ROOM.get(userAuth.getUsername());
-        ChatMessage chatMessage = new ChatMessage(USER, message);
+        //获取聊天记录
+        List<ChatMessage> text = CHAT_ROOM.get(chatId);
+        ChatMessage chatMessage = new ChatMessage(ChatGPTRoleEum.USER.getRole(), message);
+        //将用户对话插入聊天上下文中
         text.add(chatMessage);
-        CHAT_ROOM.put(userAuth.getUsername(), text);
-        OpenAiChatContent chatContent = new OpenAiChatContent();
-        chatContent.setChatId(chatId);
-        chatContent.setContent(message);
-        chatContent.setRole(USER);
-        chatContent.setCreateUser(userAuth.getId());
-        chatContent.setCreateTime(new Date());
-        this.openAiChatContentDao.insert(chatContent);
-
-        ChatCompletionRequest request = createChatCompletionRequest(userAuth, text);
-        return sentChat(userAuth, request, chatId);
+        //获取回答
+        ChatCompletionRequest request = ChatGPTUtil.createChatCompletionRequest(userAuth, text);
+        List<ChatMessage> messages = ChatGPTUtil.sentChat(request);
+        //缓存聊天记录
+        text.addAll(messages);
+        CHAT_ROOM.put(chatId, text);
+        //存储聊天记录
+        this.openAiChatContentService.createBatch(userAuth, messages, chatId);
+        return getResultChat(messages);
     }
 
     @Override
-    public List<OpenAiChat> getChat(UserAuth userAuth) {
+    public List<String> sentMessage(UserAuth userAuth, String message) {
+        List<ChatMessage> text = new ArrayList<>();
+        ChatMessage chatMessage = new ChatMessage(ChatGPTRoleEum.USER.getRole(), message);
+        text.add(chatMessage);
+        ChatCompletionRequest request = ChatGPTUtil.createChatCompletionRequest(userAuth, text);
+        List<ChatMessage> messages = ChatGPTUtil.sentChat(request);
+        text.addAll(messages);
+        String uuid = IdUtil.simpleUUID();
+        this.openAiContentService.createBatch(userAuth, text, uuid);
+        return getResultChat(messages);
+    }
+
+    @Override
+    public OpenAiChat getChat(UserAuth userAuth) {
         LambdaQueryWrapper<OpenAiChat> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(OpenAiChat::getCreateUser, userAuth.getId());
         wrapper.eq(OpenAiChat::getState, 1);
-        return this.openAiChatDao.selectList(wrapper);
+        return this.openAiChatDao.selectOne(wrapper);
     }
 
-    private List<String> sentChat(UserAuth userAuth, ChatCompletionRequest request, Long chatId) {
-        ChatCompletionResult result = openAiService.createChatCompletion(request);
-        List<ChatCompletionChoice> list = result.getChoices();
-        List<String> resultChat = new ArrayList<>(list.size());
-        List<OpenAiChatContent> chatContents = new ArrayList<>(list.size());
-        for (ChatCompletionChoice choice : list) {
-            ChatMessage message = choice.getMessage();
-            List<ChatMessage> text = CHAT_ROOM.get(userAuth.getUsername());
-            text.add(message);
+
+    private List<String> getResultChat(List<ChatMessage> messages) {
+        List<String> resultChat = new ArrayList<>(messages.size());
+        for (ChatMessage message : messages) {
             resultChat.add(message.getContent());
-
-            OpenAiChatContent chatContent = new OpenAiChatContent();
-            chatContent.setChatId(chatId);
-            chatContent.setContent(message.getContent());
-            chatContent.setRole(message.getRole());
-            chatContent.setCreateUser(userAuth.getId());
-            chatContent.setCreateTime(new Date());
-            chatContents.add(chatContent);
         }
-        this.openAiChatContentDao.insertBatch(chatContents);
         return resultChat;
-    }
-
-    private ChatCompletionRequest createChatCompletionRequest(UserAuth userAuth, List<ChatMessage> messages) {
-        return ChatCompletionRequest.builder()
-                .model("gpt-3.5-turbo")
-                .temperature(0.4)
-                .presencePenalty(0.0)
-                .frequencyPenalty(0.0)
-                .n(1)
-                .user(userAuth.getUsername())
-                .messages(messages).build();
     }
 }

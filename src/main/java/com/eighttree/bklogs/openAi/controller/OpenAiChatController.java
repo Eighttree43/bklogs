@@ -31,17 +31,17 @@ public class OpenAiChatController {
 
     @ApiOperation("创建聊天室")
     @GetMapping("/createChat")
-    public Result<?> createChat(String message) {
+    public Result<?> createChat(String name) {
         UserAuth userAuth = UserAuthUtil.getUserAuth();
-        List<String> answer = this.openAiChatService.createChat(userAuth, message);
-        return Result.ok(answer);
+        this.openAiChatService.createChat(userAuth, name);
+        return Result.ok();
     }
 
-    @ApiOperation("发送对话")
-    @GetMapping("/sentMessage")
-    public Result<?> sentMessage(@RequestParam("message") String message, @RequestParam("chatId") Long chatId) {
+    @ApiOperation("进行聊天室对话")
+    @GetMapping("/sentMessageWithChat")
+    public Result<?> sentMessageWithChat(@RequestParam("message") String message, @RequestParam("chatId") Long chatId) {
         UserAuth userAuth = UserAuthUtil.getUserAuth();
-        List<String> answer = this.openAiChatService.sentMessage(userAuth, message, chatId);
+        List<String> answer = this.openAiChatService.sentMessageWithChat(userAuth, message, chatId);
         return Result.ok(answer);
     }
 
@@ -50,5 +50,13 @@ public class OpenAiChatController {
     public Result<?> getChat() {
         UserAuth userAuth = UserAuthUtil.getUserAuth();
         return Result.ok(this.openAiChatService.getChat(userAuth));
+    }
+
+    @ApiOperation("进行一次性对话")
+    @GetMapping("/sentMessage")
+    public Result<?> sentMessage(@RequestParam("message") String message) {
+        UserAuth userAuth = UserAuthUtil.getUserAuth();
+        List<String> answer = this.openAiChatService.sentMessage(userAuth, message);
+        return Result.ok(answer);
     }
 }

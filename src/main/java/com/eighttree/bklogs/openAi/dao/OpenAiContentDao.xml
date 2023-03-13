@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eighttree.bklogs.openAi.dao.OpenAiContentDao">
+
+    <resultMap type="com.eighttree.bklogs.openAi.entity.OpenAiContent" id="OpenAiContentMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="messageId" column="message_id" jdbcType="VARCHAR"/>
+        <result property="role" column="role" jdbcType="VARCHAR"/>
+        <result property="content" column="content" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="createUser" column="create_user" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 批量插入 -->
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into bklogs.open_ai_content(message_id, role, content, create_time, create_user)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.messageId}, #{entity.role}, #{entity.content}, #{entity.createTime}, #{entity.createUser})
+        </foreach>
+    </insert>
+    <!-- 批量插入或按主键更新 -->
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into bklogs.open_ai_content(message_id, role, content, create_time, create_user)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.messageId}, #{entity.role}, #{entity.content}, #{entity.createTime}, #{entity.createUser})
+        </foreach>
+        on duplicate key update
+        message_id = values(message_id) , role = values(role) , content = values(content) , create_time =
+        values(create_time) , create_user = values(create_user)
+    </insert>
+
+</mapper>
+

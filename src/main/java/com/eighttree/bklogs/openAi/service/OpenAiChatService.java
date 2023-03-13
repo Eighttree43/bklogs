@@ -13,11 +13,38 @@ import java.util.List;
  * @since 2023-03-09 14:44:32
  */
 public interface OpenAiChatService extends IService<OpenAiChat> {
+    /**
+     * 创建一个聊天室
+     *
+     * @param userAuth 用户
+     * @param name     聊天室名
+     */
+    void createChat(UserAuth userAuth, String name);
 
-    List<String> createChat(UserAuth userAuth, String system);
 
-    List<String> sentMessage(UserAuth userAuth, String message, Long chatId);
-
-    List<OpenAiChat> getChat(UserAuth userAuth);
+    /**
+     * 进行一次对话
+     *
+     * @param userAuth 用户
+     * @param message  对话内容
+     * @return 回答内容
+     */
+    List<String> sentMessage(UserAuth userAuth, String message);
+    /**
+     * 进行一次聊天室对话
+     *
+     * @param userAuth 用户
+     * @param message  对话内容
+     * @param chatId   聊天室id
+     * @return 回答内容
+     */
+    List<String> sentMessageWithChat(UserAuth userAuth, String message, Long chatId);
+    /**
+     * 获取正在进行的聊天室信息
+     *
+     * @param userAuth 用户
+     * @return OpenAiChat
+     */
+    OpenAiChat getChat(UserAuth userAuth);
 }
 
