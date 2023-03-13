@@ -35,6 +35,13 @@ public interface OpenAiChatContentService extends IService<OpenAiChatContent> {
     void createBatch(UserAuth userAuth, List<ChatMessage> messages, Long chatId);
 
     /**
+     * 删除聊天记录
+     *
+     * @param chatId 聊天室id
+     */
+    void deleteByChatId(Long chatId);
+
+    /**
      * 查询聊天记录
      *
      * @param userAuth 用户

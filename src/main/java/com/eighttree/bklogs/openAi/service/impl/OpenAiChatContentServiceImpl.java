@@ -56,6 +56,13 @@ public class OpenAiChatContentServiceImpl extends ServiceImpl<OpenAiChatContentD
     }
 
     @Override
+    public void deleteByChatId(Long chatId) {
+        LambdaQueryWrapper<OpenAiChatContent> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(OpenAiChatContent::getChatId, chatId);
+        this.openAiChatContentDao.delete(wrapper);
+    }
+
+    @Override
     public List<OpenAiChatContent> getChatContent(UserAuth userAuth, Long chatId) {
         LambdaQueryWrapper<OpenAiChatContent> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(OpenAiChatContent::getCreateUser, userAuth.getId());

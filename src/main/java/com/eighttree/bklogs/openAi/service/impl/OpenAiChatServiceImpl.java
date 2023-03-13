@@ -93,6 +93,7 @@ public class OpenAiChatServiceImpl extends ServiceImpl<OpenAiChatDao, OpenAiChat
         text.addAll(messages);
         CHAT_ROOM.put(chatId, text);
         //存储聊天记录
+        this.openAiChatContentService.createOne(userAuth, chatMessage, chatId);
         this.openAiChatContentService.createBatch(userAuth, messages, chatId);
         return getResultChat(messages);
     }

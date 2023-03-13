@@ -8,6 +8,7 @@ import com.theokanning.openai.completion.chat.ChatCompletionResult;
 import com.theokanning.openai.completion.chat.ChatMessage;
 import com.theokanning.openai.service.OpenAiService;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,7 +19,7 @@ import java.util.List;
  * @since 2023/3/13 11:08
  */
 public class ChatGPTUtil {
-    private final static OpenAiService openAiService = new OpenAiService(CommonConst.OPENAI_API_KEY);
+    private final static OpenAiService openAiService = new OpenAiService(CommonConst.OPENAI_API_KEY, Duration.ZERO);
 
     public static ChatCompletionRequest createChatCompletionRequest(UserAuth userAuth, List<ChatMessage> messages) {
         return ChatCompletionRequest.builder()
