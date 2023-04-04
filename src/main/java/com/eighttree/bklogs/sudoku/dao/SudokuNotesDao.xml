@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eighttree.bklogs.sudoku.dao.SudokuNotesDao">
+
+    <resultMap type="com.eighttree.bklogs.sudoku.entity.SudokuNotes" id="SudokuNotesMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="hashCode" column="hash_code" jdbcType="VARCHAR"/>
+        <result property="askSudoku" column="ask_sudoku" jdbcType="VARCHAR"/>
+        <result property="answerSudoku" column="answer_sudoku" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!-- 批量插入 -->
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into bklogs.sudoku_notes(hash_code, ask_sudoku, answer_sudoku)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.hashCode}, #{entity.askSudoku}, #{entity.answerSudoku})
+        </foreach>
+    </insert>
+    <!-- 批量插入或按主键更新 -->
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into bklogs.sudoku_notes(hash_code, ask_sudoku, answer_sudoku)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.hashCode}, #{entity.askSudoku}, #{entity.answerSudoku})
+        </foreach>
+        on duplicate key update
+        hash_code = values(hash_code) , ask_sudoku = values(ask_sudoku) , answer_sudoku = values(answer_sudoku)
+    </insert>
+
+</mapper>
+

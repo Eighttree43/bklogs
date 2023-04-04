@@ -19,7 +19,7 @@ public enum ChatGPTRoleEum {
      * assistant
      */
     ASSISTANT("assistant");
-    private String role;
+    private final String role;
 
     ChatGPTRoleEum(String role) {
         this.role = role;

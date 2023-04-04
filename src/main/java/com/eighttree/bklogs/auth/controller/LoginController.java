@@ -21,6 +21,7 @@ import javax.annotation.Resource;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletOutputStream;
 import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.HashMap;
 import java.util.Map;
@@ -50,7 +51,7 @@ public class LoginController {
             @ApiImplicitParam(name = "username", value = "用户名"),
             @ApiImplicitParam(name = "password", value = "密码")
     })
-    public Result<?> login(String username, String password) {
+    public Result<?> login(String username, String password, HttpServletRequest request) {
         log.debug("====用户 {} 登录====", username);
         Map<String, String> map = new HashMap<>(1);
         map.put("token", userAuthService.login(new UserAuth(username, password)));

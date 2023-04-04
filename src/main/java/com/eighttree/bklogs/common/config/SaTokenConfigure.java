@@ -1,12 +1,15 @@
 package com.eighttree.bklogs.common.config;
 
 import cn.dev33.satoken.interceptor.SaInterceptor;
+import cn.dev33.satoken.router.SaRouter;
 import com.eighttree.bklogs.auth.service.LoginService;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import javax.annotation.Resource;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * SaTokenConfigure 类
@@ -21,11 +24,21 @@ public class SaTokenConfigure implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(new SaInterceptor(handle -> loginService.isLogin())).addPathPatterns("/**")
-                //排除接口
-                .excludePathPatterns("/swagger-ui/**")
-                .excludePathPatterns("/swagger-resources/**")
-                .excludePathPatterns("/v2/api-docs/**")
-                .excludePathPatterns("/openApi/**");
+        registry.addInterceptor(new SaInterceptor(handle ->
+                        SaRouter.match("/**")
+                                .notMatch(excludePath())
+                                //登录鉴权
+                                .check(f -> loginService.isLogin())))
+                .addPathPatterns("/**");
     }
+
+    /**
+     * 鉴权排除接口
+     *
+     * @return 接口
+     */
+    private List<String> excludePath() {
+        return Arrays.asList("/swagger-ui/**", "/swagger-resources/**", "/v2/api-docs/**", "/openApi/**");
+    }
+
 }

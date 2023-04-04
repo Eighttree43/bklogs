@@ -6,6 +6,7 @@ import cn.hutool.core.util.IdUtil;
 import com.eighttree.bklogs.captcha.entity.Captcha;
 import com.eighttree.bklogs.captcha.service.CaptchaService;
 import com.eighttree.bklogs.common.constant.CommonConst;
+import com.eighttree.bklogs.common.exception.CustomException;
 import com.eighttree.bklogs.redis.service.RedisService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -35,5 +36,16 @@ public class CaptchaServiceImpl implements CaptchaService {
         //将验证码id作为key，内容作为value存入redis中
         redisService.set(CommonConst.CAPTCHA_ID + captcha.getUuid(), lineCaptcha.getCode(), 1, TimeUnit.MINUTES);
         return captcha;
+    }
+
+    @Override
+    public void captchaVerify(String captchaId, String code) {
+        CustomException.throwBy(!redisService.hasKey(CommonConst.CAPTCHA_ID + captchaId), "验证码已失效");
+        CustomException.throwBy(!code.equals(redisService.get(CommonConst.CAPTCHA_ID + captchaId)), "验证码不正确");
+    }
+
+    @Override
+    public void deleteCaptcha(String captchaId) {
+        redisService.delete(CommonConst.CAPTCHA_ID + captchaId);
     }
 }
