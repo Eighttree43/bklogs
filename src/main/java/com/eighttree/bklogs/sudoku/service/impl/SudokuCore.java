@@ -23,6 +23,8 @@ public class SudokuCore {
     private static boolean finished;
 
     public static List<List<Integer>> solve(List<List<Integer>> solutionCell, int size) {
+        //前置检查
+        check();
         //初始化数据
         blockCells = new HashMap<>(9);
         finished = false;
@@ -30,8 +32,6 @@ public class SudokuCore {
         BLOCK_CELL_SIZE = size;
         //提取区块值
         blockCell();
-        //检查题目是否符合规则
-        check();
         //解数独
         coreMethods(0, 0);
         return cell;
