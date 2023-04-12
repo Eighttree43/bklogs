@@ -71,7 +71,6 @@ public class OpenAiChatServiceImpl extends ServiceImpl<OpenAiChatDao, OpenAiChat
     }
 
     private void createChatCheck(UserAuth userAuth, OpenAiChat openAiChat) {
-        CustomException.throwBy(openAiChat.getCreateUser() != 1, "没有权限");
         CustomException.throwBy(ObjectUtil.isNotEmpty(getChat(userAuth)), "已存在激活的聊天室");
     }
 

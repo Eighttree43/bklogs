@@ -31,7 +31,7 @@ public class LoginServiceImpl implements LoginService {
         SaLoginModel loginModel = SaLoginModel.create();
         loginModel.setIsWriteHeader(false);
         //登录
-        StpUtil.login(userAuth.getId(),CommonConst.TOKEN_TIME_OUT);
+        StpUtil.login(userAuth.getId(), CommonConst.TOKEN_TIME_OUT);
         //获取token
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
         //缓存信息
@@ -51,7 +51,7 @@ public class LoginServiceImpl implements LoginService {
             StpUtil.checkLogin();
         } catch (Exception e) {
             e.printStackTrace();
-            throw new CustomException("用户未登录");
+            throw new CustomException("用户未登录", false);
         }
         return true;
     }
@@ -63,7 +63,7 @@ public class LoginServiceImpl implements LoginService {
      */
     private void cacheUserInfo(UserAuth userAuth) {
         log.debug("缓存用户信息::::{}", userAuth.getUsername());
-        redisService.set(CommonConst.USER_AUTH_INFO + userAuth.getId(), userAuth,CommonConst.TOKEN_TIME_OUT, TimeUnit.SECONDS);
+        redisService.set(CommonConst.USER_AUTH_INFO + userAuth.getId(), userAuth, CommonConst.TOKEN_TIME_OUT, TimeUnit.SECONDS);
     }
 
     /**

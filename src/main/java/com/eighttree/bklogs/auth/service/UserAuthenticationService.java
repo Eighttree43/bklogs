@@ -29,8 +29,6 @@ public interface UserAuthenticationService {
 
     /**
      * 验证用户是否拥有权限
-     *
-     * @return true-有权
      */
     void hasAuthentication();
 }

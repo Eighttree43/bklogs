@@ -3,7 +3,6 @@ package com.eighttree.bklogs.sudoku.service.impl;
 import com.eighttree.bklogs.common.exception.CustomException;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,12 +22,12 @@ public class SudokuCore {
     private static boolean finished;
 
     public static List<List<Integer>> solve(List<List<Integer>> solutionCell, int size) {
+        cell = solutionCell;
         //前置检查
         check();
         //初始化数据
         blockCells = new HashMap<>(9);
         finished = false;
-        cell = solutionCell;
         BLOCK_CELL_SIZE = size;
         //提取区块值
         blockCell();
@@ -137,24 +136,5 @@ public class SudokuCore {
 
     private static boolean isNotEmpty(Integer value) {
         return !isEmpty(value);
-    }
-
-    public static void main(String[] args) {
-        System.out.println("=====================================================================");
-        List<List<Integer>> list = new ArrayList<>();
-        list.add(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-        list.add(Arrays.asList(0, 0, 0, 0, 0, 0, 0, 0, 0));
-
-//        SudokuCore.solve(list, 3);
-        BLOCK_CELL_SIZE = 3;
-        System.out.println(getBlockIndexes(8, 8));
-        System.out.println("=====================================================================");
     }
 }

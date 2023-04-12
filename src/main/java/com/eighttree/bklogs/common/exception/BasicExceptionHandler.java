@@ -22,8 +22,10 @@ public class BasicExceptionHandler {
     }
 
     @ExceptionHandler(value = CustomException.class)
-    public Result<?> resolverCustomMessageException(CustomException e) {
-        e.printStackTrace();
+    public Result<?> resolverCustomException(CustomException e) {
+        if (e.isPrintable()) {
+            e.printStackTrace();
+        }
         return Result.error(e.getMessage());
     }
 }
