@@ -3,6 +3,7 @@ package com.eighttree.bklogs.common.config;
 import cn.dev33.satoken.interceptor.SaInterceptor;
 import cn.dev33.satoken.router.SaRouter;
 import com.eighttree.bklogs.auth.service.LoginService;
+import com.eighttree.bklogs.auth.service.UserAuthenticationService;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -21,6 +22,8 @@ import java.util.List;
 public class SaTokenConfigure implements WebMvcConfigurer {
     @Resource
     LoginService loginService;
+    @Resource
+    UserAuthenticationService userAuthenticationService;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
@@ -28,7 +31,10 @@ public class SaTokenConfigure implements WebMvcConfigurer {
                         SaRouter.match("/**")
                                 .notMatch(excludePath())
                                 //登录鉴权
-                                .check(f -> loginService.isLogin())))
+                                .check(f -> loginService.isLogin())
+                                //权限验证
+                                .check(f -> userAuthenticationService.hasAuthentication())
+                ))
                 .addPathPatterns("/**");
     }
 

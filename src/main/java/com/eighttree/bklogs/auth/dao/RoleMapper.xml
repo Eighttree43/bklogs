@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eighttree.bklogs.auth.dao.RoleDao">
+
+    <resultMap type="com.eighttree.bklogs.auth.entity.Role" id="RoleMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="roleName" column="role_name" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!-- 批量插入 -->
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into bklogs.role(role_name)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.roleName})
+        </foreach>
+    </insert>
+    <!-- 批量插入或按主键更新 -->
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into bklogs.role(role_name)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.roleName})
+        </foreach>
+        on duplicate key update
+        role_name = values(role_name)
+    </insert>
+    <select id="searchAllByUserId" resultType="com.eighttree.bklogs.auth.entity.Role">
+        select *
+        from role r
+                 left join role_user ru on r.id = ru.role_id
+        where ru.user_id = #{userId}
+    </select>
+    <select id="searchAllByResource" resultType="com.eighttree.bklogs.auth.entity.Role">
+        select *
+        from role r
+                 left join role_resources rr on r.id = rr.role_id
+        where rr.resources_id in (select id from resources re where re.api_path = #{resource})
+    </select>
+
+</mapper>
+
