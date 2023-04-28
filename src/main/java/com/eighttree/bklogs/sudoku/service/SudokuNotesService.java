@@ -11,7 +11,12 @@ import com.eighttree.bklogs.sudoku.entity.SudokuNotes;
  * @since 2023-03-28 11:17:53
  */
 public interface SudokuNotesService extends IService<SudokuNotes> {
-
+    /**
+     * 解数独
+     *
+     * @param sudokuCellDTO 数独
+     * @return 解
+     */
     String getAnswer(SudokuCellDTO sudokuCellDTO);
 }
 

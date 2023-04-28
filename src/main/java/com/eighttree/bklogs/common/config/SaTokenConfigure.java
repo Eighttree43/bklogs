@@ -1,6 +1,7 @@
 package com.eighttree.bklogs.common.config;
 
 import cn.dev33.satoken.interceptor.SaInterceptor;
+import cn.dev33.satoken.router.SaHttpMethod;
 import cn.dev33.satoken.router.SaRouter;
 import com.eighttree.bklogs.auth.service.LoginService;
 import com.eighttree.bklogs.auth.service.UserAuthenticationService;
@@ -29,6 +30,7 @@ public class SaTokenConfigure implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new SaInterceptor(handle ->
                         SaRouter.match("/**")
+                                .notMatch(SaHttpMethod.OPTIONS)
                                 .notMatch(excludePath())
                                 //登录鉴权
                                 .check(f -> loginService.isLogin())

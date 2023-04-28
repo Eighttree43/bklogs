@@ -58,6 +58,12 @@ public class LoginController {
         return Result.ok(map);
     }
 
+    @ApiOperation("获取登录用户信息")
+    @GetMapping("/getUserAuth")
+    public Result<?> getUserAuth() {
+        return Result.ok(userAuthService.getUserAuth());
+    }
+
     @ApiOperation("注册")
     @GetMapping("/register")
     @ApiImplicitParams({

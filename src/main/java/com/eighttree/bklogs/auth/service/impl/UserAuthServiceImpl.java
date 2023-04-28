@@ -9,6 +9,7 @@ import com.eighttree.bklogs.auth.dao.UserAuthDao;
 import com.eighttree.bklogs.auth.entity.UserAuth;
 import com.eighttree.bklogs.auth.service.LoginService;
 import com.eighttree.bklogs.auth.service.UserAuthService;
+import com.eighttree.bklogs.auth.util.UserAuthUtil;
 import com.eighttree.bklogs.common.exception.CustomException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -71,6 +72,11 @@ public class UserAuthServiceImpl extends ServiceImpl<UserAuthDao, UserAuth> impl
     public void logout(UserAuth userAuth) {
         Long userId = userAuth.getId();
         this.loginService.logout(userId);
+    }
+
+    @Override
+    public UserAuth getUserAuth() {
+        return UserAuthUtil.getUserAuth();
     }
 }
 

@@ -22,6 +22,8 @@ import java.util.List;
 public class SudokuNotesServiceImpl extends ServiceImpl<SudokuNotesDao, SudokuNotes> implements SudokuNotesService {
     @Resource
     SudokuNotesDao sudokuNotesDao;
+    @Resource
+    SudokuCore sudokuCore;
 
     @Override
     public String getAnswer(SudokuCellDTO sudokuCellDTO) {
@@ -32,7 +34,7 @@ public class SudokuNotesServiceImpl extends ServiceImpl<SudokuNotesDao, SudokuNo
             notes = new SudokuNotes();
             notes.setAskSudoku(askSudoku.toString());
             //求解
-            List<List<Integer>> answerList = SudokuCore.solve(askSudoku, 3);
+            List<List<Integer>> answerList = sudokuCore.solve(askSudoku, 3);
             notes.setAnswerSudoku(answerList.toString());
             notes.setHashCode(hash);
             this.sudokuNotesDao.insert(notes);

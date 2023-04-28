@@ -32,14 +32,14 @@ public class GitUtil {
 
     private void createUser() {
         Map<String, String> map = new HashMap<>();
-        map.put("username", "testtest");
-        map.put("name", "123trtv");
-        map.put("email", "13126723@qq.com");
-        map.put("password", "testtest@zdx2023");
+        map.put("username", "zzhcs3");
+        map.put("name", "zzhcs3");
+        map.put("email", "zzhcs3@zzh.com");
+        map.put("password", "zzh123123.");
 
         map.put("external", "false");
         //username
-        map.put("extern_uid", "testtest");
+        map.put("extern_uid", "zzhcs3");
         map.put("provider", "cas3");
         map.put("skip_confirmation", "true");
 
