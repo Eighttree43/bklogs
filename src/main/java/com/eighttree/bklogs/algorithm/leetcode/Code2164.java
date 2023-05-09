@@ -1,19 +1,17 @@
-package com.eighttree.bklogs.leetcode;
+package com.eighttree.bklogs.algorithm.leetcode;
 
 import com.eighttree.bklogs.util.ArrayUtil;
 
 import java.util.Arrays;
 
 /**
- * Code2164 类
+ * <a href="https://leetcode.cn/problems/sort-even-and-odd-indices-independently/">对奇偶下标分别排序</a>
  *
  * @author Eighttree
  * @since 2023/5/4 10:02
  */
 public class Code2164 {
     /**
-     * <a href="https://leetcode.cn/problems/sort-even-and-odd-indices-independently/">对奇偶下标分别排序</a>
-     * <p>
      * 按 非递增 顺序排列 nums 奇数下标 上的所有值。
      * <p>
      * · 举个例子，如果排序前 nums = [4,1,2,3] ，对奇数下标的值排序后变为 [4,3,2,1] 。奇数下标 1 和 3 的值按照非递增顺序重排。

@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.leetcode;
+package com.eighttree.bklogs.algorithm.leetcode;
 
 import cn.hutool.core.date.DateUtil;
 import com.eighttree.bklogs.util.ArrayUtil;

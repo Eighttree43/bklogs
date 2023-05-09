@@ -1,10 +1,12 @@
 package com.eighttree.bklogs.util;
 
+import cn.hutool.core.date.DateUtil;
 import com.eighttree.bklogs.util.sortUtil.BubbleSort;
 import com.eighttree.bklogs.util.sortUtil.HeapSort;
 import com.eighttree.bklogs.util.sortUtil.QuickSort;
 
 import java.util.Arrays;
+import java.util.Date;
 
 /**
  * SortUtil 类
@@ -60,36 +62,36 @@ public class SortUtil {
     }
 
     public static void main(String[] args) {
-        int size = 1015;
+        int size = 10000000;
         int limit = 10000;
-
-        int[] nums = ArrayUtil.randomArray(size, limit);
-        SortUtil.heapSort(nums, true);
-
-        System.out.println(isOk(nums));
+//
+//        int[] nums = ArrayUtil.randomArray(size, limit);
+//        SortUtil.heapSort(nums, true);
+//
+//        System.out.println(isOk(nums));
 
 //        Date bb = new Date();
 //        SortUtil.bubbleSort(nums, true);
 //        Date be = new Date();
 //        System.out.println("冒泡排序耗时===>" + DateUtil.betweenMs(bb, be) + "ms");
 
-//        int[] a = ArrayUtil.randomArray(size, limit);
-//        Date ab = new Date();
-//        Arrays.sort(a);
-//        Date ae = new Date();
-//        System.out.println("系统排序耗时===>" + DateUtil.betweenMs(ab, ae) + "ms");
+        int[] a = ArrayUtil.randomArray(size, limit);
+        Date ab = new Date();
+        Arrays.sort(a);
+        Date ae = new Date();
+        System.out.println("系统排序耗时===>" + DateUtil.betweenMs(ab, ae) + "ms");
+
+        int[] k = ArrayUtil.randomArray(size, limit);
+        Date kb = new Date();
+        SortUtil.quickSort(k, true);
+        Date ke = new Date();
+        System.out.println("快速排序耗时===>" + DateUtil.betweenMs(kb, ke) + "ms");
 //
-//        int[] k = ArrayUtil.randomArray(size, limit);
-//        Date kb = new Date();
-//        SortUtil.quickSort(k, true);
-//        Date ke = new Date();
-//        System.out.println("快速排序耗时===>" + DateUtil.betweenMs(kb, ke) + "ms");
-//
-//        int[] h = ArrayUtil.randomArray(size, limit);
-//        Date hb = new Date();
-//        SortUtil.heapSort(h, true);
-//        Date he = new Date();
-//        System.out.println("堆排序耗时===>" + DateUtil.betweenMs(hb, he) + "ms");
+        int[] h = ArrayUtil.randomArray(size, limit);
+        Date hb = new Date();
+        SortUtil.heapSort(h, true);
+        Date he = new Date();
+        System.out.println("堆排序耗时===>" + DateUtil.betweenMs(hb, he) + "ms");
 //        System.out.println(Arrays.toString(nums));
     }
 }
