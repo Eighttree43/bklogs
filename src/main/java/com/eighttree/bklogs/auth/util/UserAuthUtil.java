@@ -40,4 +40,8 @@ public class UserAuthUtil {
         long userId = StpUtil.getLoginIdAsLong();
         return util.redisService.get(CommonConst.USER_AUTH_INFO + userId);
     }
+
+    public static Long getUserId() {
+        return getUserAuth().getId();
+    }
 }
