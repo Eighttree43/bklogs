@@ -2,7 +2,6 @@ package com.eighttree.bklogs.algorithm.leetcode;
 
 import cn.hutool.core.date.DateUtil;
 import com.eighttree.bklogs.util.ArrayUtil;
-import lombok.var;
 
 import java.util.ArrayList;
 import java.util.Date;

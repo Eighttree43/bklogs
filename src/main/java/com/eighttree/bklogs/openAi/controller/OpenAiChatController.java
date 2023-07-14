@@ -31,7 +31,7 @@ public class OpenAiChatController {
 
     @ApiOperation("创建聊天室")
     @GetMapping("/createChat")
-    public Result<?> createChat(String name) {
+    public Result<String> createChat(String name) {
         UserAuth userAuth = UserAuthUtil.getUserAuth();
         this.openAiChatService.createChat(userAuth, name);
         return Result.ok();

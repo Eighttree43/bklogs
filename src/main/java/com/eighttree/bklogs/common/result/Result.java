@@ -54,7 +54,7 @@ public class Result<T> {
         return new Result<>(true, message, ResultCode.SUCCESS.getCode(), null);
     }
 
-    public static <T> Result<T> ok() {
+    public static Result<String> ok() {
         return new Result<>(true, ResultCode.SUCCESS.getMessage(), ResultCode.SUCCESS.getCode(), null);
     }
 

@@ -41,14 +41,7 @@ CREATE TABLE `user_auth`
     `update_time` datetime     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`) USING BTREE
 ) COMMENT = '基础用户表';
-create table bklogs.sudoku_notes
-(
-    id            bigint auto_increment
-        primary key,
-    hash_code     varchar(255)  null comment '哈希值',
-    ask_sudoku    varchar(1024) null comment '原数独',
-    answer_sudoku varchar(1024) null comment '结果数独'
-);
+
 CREATE TABLE `sudoku_notes`
 (
     `id`            bigint NOT NULL AUTO_INCREMENT COMMENT '主键id',

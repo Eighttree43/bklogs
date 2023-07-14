@@ -28,6 +28,10 @@ public class CommonConst {
      */
     public static String OPENAI_API_KEY;
 
+    public static String BAIDU_OCR_AK;
+
+    public static String BAIDU_OCR_SK;
+
     public void setCaptchaId(String captchaId) {
         CAPTCHA_ID = captchaId;
     }
@@ -42,5 +46,13 @@ public class CommonConst {
 
     public void setOpenaiApiKey(String openaiApiKey) {
         OPENAI_API_KEY = openaiApiKey;
+    }
+
+    public void setBaiduOcrAk(String baiduOcrAk) {
+        BAIDU_OCR_AK = baiduOcrAk;
+    }
+
+    public void setBaiduOcrSk(String baiduOcrSk) {
+        BAIDU_OCR_SK = baiduOcrSk;
     }
 }
