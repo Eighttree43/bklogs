@@ -66,9 +66,11 @@ public class BaiduOcr {
                     JSONObject jsonObject = JSONObject.parseObject(response.body());
                     JSONArray wordsResult = (JSONArray) jsonObject.get("words_result");
                     List<String> result = new ArrayList<>();
-                    for (int i = 0; i < wordsResult.size(); i++) {
-                        JSONObject o = wordsResult.getJSONObject(i);
-                        result.add(o.get("words").toString());
+                    if (wordsResult != null) {
+                        for (int i = 0; i < wordsResult.size(); i++) {
+                            JSONObject o = wordsResult.getJSONObject(i);
+                            result.add(o.get("words").toString());
+                        }
                     }
                     return result;
                 } else {
