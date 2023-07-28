@@ -138,7 +138,7 @@ public class CoreUtils {
                     CmdUtils.click(Constant.TAP_QIANJIN);
                 } else {
                     log.info("放弃夜战");
-                    CmdUtils.click(Constant.TAP_CHETUI);
+                    CmdUtils.click(Constant.TAP_FANGQI);
                 }
             }
 
