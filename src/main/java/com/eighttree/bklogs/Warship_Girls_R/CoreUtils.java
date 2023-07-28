@@ -120,7 +120,7 @@ public class CoreUtils {
     public static void phaseTwo(boolean isContinue) throws InterruptedException {
         log.info("开始战斗");
         //执行次数上限
-        int maxLimit = 100;
+        int maxLimit = 25;
         //执行次数
         int times = 1;
         //先休眠
