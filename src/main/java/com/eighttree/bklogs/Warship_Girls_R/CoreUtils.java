@@ -24,7 +24,6 @@ public class CoreUtils {
      */
     public static void warnWithSound() {
         File file = FileUtil.file("C:\\Windows\\Media\\Windows Proximity Notification.wav");
-        System.out.println(FileUtil.size(file));
         try {
             AudioInputStream in = AudioSystem.getAudioInputStream(file.getAbsoluteFile());
             Clip clip = AudioSystem.getClip();
@@ -32,7 +31,7 @@ public class CoreUtils {
             clip.start();
             Thread.sleep(clip.getMicrosecondLength() / 1000);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error(e.getMessage(), e);
         }
     }
 
@@ -70,13 +69,13 @@ public class CoreUtils {
      * @return 索敌状态值
      */
     public static boolean phaseOne() {
-        System.out.println("开始索敌");
+        log.info("开始索敌");
         //执行次数上限
         int maxLimit = 10;
         //执行次数
         int times = 1;
         while (times <= maxLimit) {
-            System.out.println("第" + times + "次判断是否结束索敌");
+            log.info("第" + times + "次判断是否结束索敌");
             List<String> words = getWords();
 
             if (hasStr(words, "大破")) {
@@ -88,12 +87,12 @@ public class CoreUtils {
             }
 
             if (hasStr(words, "开始战斗")) {
-                System.out.println("索敌成功");
+                log.info("索敌成功");
                 return true;
             }
 
             if (hasStr(words, "单横阵")) {
-                System.out.println("索敌失败");
+                log.info("索敌失败");
                 return false;
             }
 
@@ -103,7 +102,7 @@ public class CoreUtils {
 
             //适配8-2
             if (hasStr(words, "瞄准")) {
-                System.out.println("选择技能");
+                log.info("选择技能");
                 CmdUtils.click(Constant.TAP_MIAOZHUN);
             }
 
@@ -119,37 +118,39 @@ public class CoreUtils {
      * @param isContinue 是否夜战
      */
     public static void phaseTwo(boolean isContinue) throws InterruptedException {
-        System.out.println("开始战斗");
+        log.info("开始战斗");
         //执行次数上限
-        int maxLimit = 25;
+        int maxLimit = 100;
         //执行次数
         int times = 1;
         //先休眠
         Thread.sleep(20000);
 
         while (times <= maxLimit) {
-            System.out.println("第" + times + "判断是否结束战斗");
+            log.info("第" + times + "判断是否结束战斗");
 
             List<String> words = getWords();
 
             if (hasStr(words, "追击")) {
-                System.out.println("白天战斗结束");
+                log.info("白天战斗结束");
                 if (isContinue) {
-                    System.out.println("进入夜战");
+                    log.info("进入夜战");
                     CmdUtils.click(Constant.TAP_QIANJIN);
                 } else {
-                    System.out.println("放弃夜战");
+                    log.info("放弃夜战");
                     CmdUtils.click(Constant.TAP_CHETUI);
                 }
             }
 
             if (hasStr(words, "点击继续")) {
-                System.out.println("战斗结算中...");
-                CmdUtils.click(Constant.TAP_PINGMU);
+                log.info("战斗结算中...");
+                for (int i = 0; i < 5; i++) {
+                    CmdUtils.click(Constant.TAP_PINGMU);
+                }
             }
 
             if (hasStr(words, "回港")) {
-                System.out.println("战斗完成");
+                log.info("战斗完成");
                 //检查是否有大破船只
                 if (hasStr(words, "大破")) {
                     throw new CustomException("发现大破船只", true);
