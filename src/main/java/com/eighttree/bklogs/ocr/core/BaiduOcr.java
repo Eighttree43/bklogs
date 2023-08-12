@@ -10,6 +10,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.eighttree.bklogs.common.exception.CustomException;
 import lombok.extern.slf4j.Slf4j;
 
+import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -50,7 +51,13 @@ public class BaiduOcr {
 
         String getWordsUrl = "https://aip.baidubce.com/rest/2.0/ocr/v1/general_basic?access_token=%s";
         String imgStr = Base64.encode(imgData);
-        String imgParam = URLEncoder.encode(imgStr, StandardCharsets.UTF_8);
+
+        String imgParam = null;
+        try {
+            imgParam = URLEncoder.encode(imgStr, StandardCharsets.UTF_8.toString());
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException(e);
+        }
 
         int tryTimes = 2;
         while (tryTimes > 0) {
