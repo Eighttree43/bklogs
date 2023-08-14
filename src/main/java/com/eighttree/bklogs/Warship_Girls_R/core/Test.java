@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.Warship_Girls_R;
+package com.eighttree.bklogs.Warship_Girls_R.core;
 
 import lombok.extern.slf4j.Slf4j;
 

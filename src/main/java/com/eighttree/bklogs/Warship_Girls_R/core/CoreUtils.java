@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.Warship_Girls_R;
+package com.eighttree.bklogs.Warship_Girls_R.core;
 
 import cn.hutool.core.io.FileUtil;
 import com.eighttree.bklogs.common.exception.CustomException;

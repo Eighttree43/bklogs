@@ -1,4 +1,4 @@
-package com.eighttree.bklogs.Warship_Girls_R;
+package com.eighttree.bklogs.Warship_Girls_R.core;
 
 /**
  * Constant
@@ -53,10 +53,6 @@ public class Constant {
      * 出击准备
      */
     public static final String TAP_CHUJIZHUNBEI = "1636 885";
-    /**
-     * 索敌失败
-     */
-    public static final int FAIL_TO_CAPTURE_THE_ENEMY = -1;
     /**
      * 图片地址
      */

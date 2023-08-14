@@ -1,10 +1,10 @@
-package com.eighttree.bklogs.Warship_Girls_R.activity1;
+package com.eighttree.bklogs.Warship_Girls_R.core.activity1;
 
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
-import com.eighttree.bklogs.Warship_Girls_R.CmdUtils;
-import com.eighttree.bklogs.Warship_Girls_R.Constant;
-import com.eighttree.bklogs.Warship_Girls_R.CoreUtils;
+import com.eighttree.bklogs.Warship_Girls_R.core.CmdUtils;
+import com.eighttree.bklogs.Warship_Girls_R.core.Constant;
+import com.eighttree.bklogs.Warship_Girls_R.core.CoreUtils;
 import com.eighttree.bklogs.common.exception.CustomException;
 import lombok.extern.slf4j.Slf4j;
 
