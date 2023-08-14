@@ -52,13 +52,13 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             try {
                 Level9_1.begin(isContinue);
             } catch (Exception e) {
-                log.error(e.getMessage());
+                log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();
                 break;
             }
             Date endDate = new Date();
-            Long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
-            log.info("平均花费时间---- {} ----秒", ms);
+            long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
+            log.info("平均花费时间---- {} ----秒", ms / 1000);
             warshipGirlsR.setTimes(battleTimes);
             warshipGirlsR.setUpdateTime(endDate);
             warshipGirlsR.setAvgTime(ms);
@@ -89,13 +89,13 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             try {
                 Ex_10.begin();
             } catch (Exception e) {
-                log.error(e.getMessage());
+                log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();
                 break;
             }
             Date endDate = new Date();
-            Long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
-            log.info("平均花费时间---- {} ----秒", ms);
+            long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
+            log.info("平均花费时间---- {} ----秒", ms / 1000);
             warshipGirlsR.setTimes(battleTimes);
             warshipGirlsR.setUpdateTime(endDate);
             warshipGirlsR.setAvgTime(ms);
