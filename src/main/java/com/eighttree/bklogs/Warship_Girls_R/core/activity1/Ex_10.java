@@ -71,7 +71,7 @@ public class Ex_10 {
 
             List<String> words = CoreUtils.getWords();
 
-            if (CoreUtils.hasStr(words, "点击继续")) {
+            if (CoreUtils.hasStr(words, "战斗结果")) {
                 log.info("战斗结算中...");
                 for (int i = 0; i < 5; i++) {
                     CmdUtils.click(Constant.TAP_PINGMU);
@@ -82,6 +82,7 @@ public class Ex_10 {
                 log.info("战斗完成");
                 return;
             }
+            CmdUtils.click(Constant.TAP_PINGMU);
             times += 1;
         }
         throw new CustomException("未正常结束战斗", true);

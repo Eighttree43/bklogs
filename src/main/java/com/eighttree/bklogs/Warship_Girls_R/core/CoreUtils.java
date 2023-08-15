@@ -82,6 +82,12 @@ public class CoreUtils {
                 throw new CustomException("发现大破船只", true);
             }
 
+            //极易误判
+            if (hasStr(words, "LV.110") || hasStr(words, "Lv.110")) {
+                log.info("发现满级战舰");
+                throw new CustomException("发现满级战舰", true);
+            }
+
             if (hasStr(words, "开始出征")) {
                 CmdUtils.click(Constant.TAP_KAISHICHUZHENG);
             }
@@ -91,7 +97,7 @@ public class CoreUtils {
                 return true;
             }
 
-            if (hasStr(words, "单横阵")) {
+            if (hasStr(words, "选择阵型")) {
                 log.info("索敌失败");
                 return false;
             }
@@ -140,11 +146,12 @@ public class CoreUtils {
                     log.info("放弃夜战");
                     CmdUtils.click(Constant.TAP_FANGQI);
                 }
+                continue;
             }
 
-            if (hasStr(words, "点击继续")) {
+            if (hasStr(words, "战斗结果")) {
                 log.info("战斗结算中...");
-                for (int i = 0; i < 5; i++) {
+                for (int i = 0; i < 6; i++) {
                     CmdUtils.click(Constant.TAP_PINGMU);
                 }
             }
@@ -157,7 +164,7 @@ public class CoreUtils {
                 }
                 return;
             }
-
+            CmdUtils.click(Constant.TAP_PINGMU);
             times += 1;
         }
         throw new CustomException("未正常结束战斗", true);
