@@ -3,6 +3,7 @@ package com.eighttree.bklogs.Warship_Girls_R.controller;
 
 import com.eighttree.bklogs.Warship_Girls_R.service.WarshipGirlsRService;
 import com.eighttree.bklogs.common.result.Result;
+import io.swagger.v3.oas.annotations.Parameter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,6 +28,8 @@ public class WarshipGirlsRController {
     WarshipGirlsRService warshipGirlsService;
 
     @GetMapping("/begin")
+    @Parameter(name = "type", description = "关卡名", required = true, example = "level91")
+    @Parameter(name = "isContinue", description = "二战", required = true, example = "true")
     public Result<String> begin(@RequestParam("type") String type, @RequestParam("isContinue") boolean isContinue) {
         if (Objects.equals(type, "level91")) {
             this.warshipGirlsService.level91(isContinue);
