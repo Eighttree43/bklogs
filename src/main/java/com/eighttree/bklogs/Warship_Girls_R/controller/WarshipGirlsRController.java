@@ -24,14 +24,14 @@ import java.util.Objects;
 public class WarshipGirlsRController {
 
     @Resource
-    WarshipGirlsRService warshipGirlsRService;
+    WarshipGirlsRService warshipGirlsService;
 
     @GetMapping("/begin")
     public Result<String> begin(@RequestParam("type") String type, @RequestParam("isContinue") boolean isContinue) {
         if (Objects.equals(type, "level91")) {
-            this.warshipGirlsRService.level91(isContinue);
+            this.warshipGirlsService.level91(isContinue);
         } else if (Objects.equals(type, "activity1Ex10")) {
-            this.warshipGirlsRService.activity1Ex10();
+            this.warshipGirlsService.activity1Ex10();
         }
         return Result.ok();
     }

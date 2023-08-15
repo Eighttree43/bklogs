@@ -8,6 +8,7 @@ import com.eighttree.bklogs.Warship_Girls_R.core.activity1.Ex_10;
 import com.eighttree.bklogs.Warship_Girls_R.dao.WarshipGirlsRDao;
 import com.eighttree.bklogs.Warship_Girls_R.entity.WarshipGirlsR;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -23,8 +24,8 @@ import java.util.Date;
 @Service
 public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
     @Resource
-    WarshipGirlsRDao warshipGirlsRDao;
-
+    WarshipGirlsRDao warshipGirlsDao;
+    @Async("pool1")
     @Override
     public void level91(boolean isContinue) {
         //战斗次数
@@ -44,7 +45,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         warshipGirlsR.setMap("9-1");
         warshipGirlsR.setCreateTime(beginDate);
         warshipGirlsR.setUpdateTime(beginDate);
-        this.warshipGirlsRDao.insert(warshipGirlsR);
+        this.warshipGirlsDao.insert(warshipGirlsR);
 
         while (true) {
             battleTimes += 1;
@@ -56,17 +57,11 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
                 CoreUtils.warnWithSound();
                 break;
             }
-            Date endDate = new Date();
-            long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
-            log.info("平均花费时间---- {} ----秒", ms / 1000);
-            warshipGirlsR.setTimes(battleTimes);
-            warshipGirlsR.setUpdateTime(endDate);
-            warshipGirlsR.setAvgTime(ms);
-            this.warshipGirlsRDao.updateById(warshipGirlsR);
+            this.updateHandle(battleTimes, beginDate, warshipGirlsR);
         }
 
     }
-
+    @Async("pool1")
     @Override
     public void activity1Ex10() {
         //战斗次数
@@ -81,7 +76,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         warshipGirlsR.setMap("Ex-10");
         warshipGirlsR.setCreateTime(beginDate);
         warshipGirlsR.setUpdateTime(beginDate);
-        this.warshipGirlsRDao.insert(warshipGirlsR);
+        this.warshipGirlsDao.insert(warshipGirlsR);
 
         while (true) {
             battleTimes += 1;
@@ -93,14 +88,18 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
                 CoreUtils.warnWithSound();
                 break;
             }
-            Date endDate = new Date();
-            long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
-            log.info("平均花费时间---- {} ----秒", ms / 1000);
-            warshipGirlsR.setTimes(battleTimes);
-            warshipGirlsR.setUpdateTime(endDate);
-            warshipGirlsR.setAvgTime(ms);
-            this.warshipGirlsRDao.updateById(warshipGirlsR);
+            this.updateHandle(battleTimes, beginDate, warshipGirlsR);
         }
 
+    }
+
+    private void updateHandle(int battleTimes, Date beginDate, WarshipGirlsR warshipGirlsR) {
+        Date endDate = new Date();
+        long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
+        log.info("平均花费时间---- {} ----秒", ms / 1000);
+        warshipGirlsR.setTimes(battleTimes);
+        warshipGirlsR.setUpdateTime(endDate);
+        warshipGirlsR.setAvgTime(ms);
+        this.warshipGirlsDao.updateById(warshipGirlsR);
     }
 }

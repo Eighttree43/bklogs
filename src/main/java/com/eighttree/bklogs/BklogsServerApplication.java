@@ -5,6 +5,7 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.core.env.Environment;
+import org.springframework.scheduling.annotation.EnableAsync;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -12,6 +13,7 @@ import java.net.UnknownHostException;
 /**
  * @author 八棵树
  */
+@EnableAsync
 @SpringBootApplication(scanBasePackages = "com.eighttree.bklogs.*")
 @MapperScan(basePackages = "com.eighttree.bklogs.*.dao")
 @Slf4j
