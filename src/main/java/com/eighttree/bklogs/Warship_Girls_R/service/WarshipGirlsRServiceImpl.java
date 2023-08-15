@@ -23,11 +23,23 @@ import java.util.Date;
 @Slf4j
 @Service
 public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
+    /**
+     * 线程运行标识
+     */
+    private boolean threadRun;
+
     @Resource
     WarshipGirlsRDao warshipGirlsDao;
+
+    @Override
+    public void stop() {
+        this.threadRun = false;
+    }
+
     @Async("pool1")
     @Override
     public void level91(boolean isContinue) {
+        this.threadRun = true;
         //战斗次数
         int battleTimes = 0;
         //连接模拟器
@@ -47,7 +59,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         warshipGirlsR.setUpdateTime(beginDate);
         this.warshipGirlsDao.insert(warshipGirlsR);
 
-        while (true) {
+        while (threadRun) {
             battleTimes += 1;
             log.info("==========开始第" + battleTimes + "次战斗===========");
             try {
@@ -59,11 +71,13 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             }
             this.updateHandle(battleTimes, beginDate, warshipGirlsR);
         }
-
+        log.info("==========出征结束===========");
     }
+
     @Async("pool1")
     @Override
     public void activity1Ex10() {
+        this.threadRun = true;
         //战斗次数
         int battleTimes = 0;
         //连接模拟器
@@ -78,7 +92,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         warshipGirlsR.setUpdateTime(beginDate);
         this.warshipGirlsDao.insert(warshipGirlsR);
 
-        while (true) {
+        while (threadRun) {
             battleTimes += 1;
             log.info("==========开始第" + battleTimes + "次战斗===========");
             try {
@@ -90,7 +104,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             }
             this.updateHandle(battleTimes, beginDate, warshipGirlsR);
         }
-
+        log.info("==========出征结束===========");
     }
 
     private void updateHandle(int battleTimes, Date beginDate, WarshipGirlsR warshipGirlsR) {

@@ -39,4 +39,11 @@ public class WarshipGirlsRController {
         return Result.ok();
     }
 
+    @GetMapping("/stop")
+    public Result<String> stop() {
+
+        this.warshipGirlsService.stop();
+        return Result.ok();
+    }
+
 }

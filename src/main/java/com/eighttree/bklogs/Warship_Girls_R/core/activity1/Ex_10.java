@@ -11,8 +11,9 @@ import java.util.List;
 /**
  * Ex_10 夜战练级点
  * <p>
- * 战列>=1
- * 重巡 >=2
+ * 战列 >= 1
+ * <p>
+ * 重巡 >= 2
  *
  * @author zhangzihang
  * @since 2023-08-12 15:34

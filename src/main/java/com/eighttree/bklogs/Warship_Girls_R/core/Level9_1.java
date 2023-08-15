@@ -4,6 +4,10 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * Level9_1
+ * <p>
+ * 驱逐 >= 2
+ * <p>
+ * 最高航速 >= 40
  *
  * @author zhangzihang
  * @since 2023-07-28 17:50
