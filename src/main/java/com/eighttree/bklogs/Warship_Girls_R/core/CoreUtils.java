@@ -1,5 +1,6 @@
 package com.eighttree.bklogs.Warship_Girls_R.core;
 
+import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.io.FileUtil;
 import com.eighttree.bklogs.common.exception.CustomException;
 import com.eighttree.bklogs.ocr.core.BaiduOcr;
@@ -8,7 +9,9 @@ import lombok.extern.slf4j.Slf4j;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
 import java.util.List;
 
 /**
@@ -43,8 +46,11 @@ public class CoreUtils {
     public static List<String> getWords() {
         //截图
         CmdUtils.screenshot(Constant.IMG_PATH);
-        File file = FileUtil.file(Constant.IMG_PATH);
-        return new BaiduOcr().getWords(FileUtil.readBytes(file));
+        InputStream in = FileUtil.getInputStream(FileUtil.file(Constant.IMG_PATH));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        //灰度处理
+        ImgUtil.gray(in, out);
+        return new BaiduOcr().getWords(out.toByteArray());
     }
 
     /**

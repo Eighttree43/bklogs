@@ -21,7 +21,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @Api(tags = "ocr图片文字识别")
-@RequestMapping("/api/ocr")
+@RequestMapping("/openApi/ocr")
 public class OcrController {
     @Resource
     OcrServer ocrServer;

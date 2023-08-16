@@ -1,10 +1,14 @@
 package com.eighttree.bklogs.ocr.service.impl;
 
+import cn.hutool.core.img.ImgUtil;
 import com.eighttree.bklogs.ocr.controller.vo.FileUploadReqVO;
 import com.eighttree.bklogs.ocr.core.BaiduOcr;
 import com.eighttree.bklogs.ocr.service.OcrServer;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.util.List;
 
 /**
@@ -14,19 +18,21 @@ import java.util.List;
  * @since 2023-07-14 13:34
  */
 @Service
+@Slf4j
 public class OcrBaiduServerImpl implements OcrServer {
 
 
     @Override
     public List<String> recognitionText(FileUploadReqVO vo) {
         BaiduOcr ocr = new BaiduOcr();
-        byte[] imgDate = null;
         List<String> result = null;
         try {
-            imgDate = vo.getFile().getBytes();
-            result = ocr.getWords(imgDate);
+            InputStream in = vo.getFile().getInputStream();
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            ImgUtil.gray(in, out);
+            result = ocr.getWords(out.toByteArray());
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error(e.getMessage(), e);
         }
         return result;
     }

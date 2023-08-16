@@ -48,6 +48,10 @@ spring:
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
 mybatis-plus:
   #xml扫描
   mapper-locations: com/eighttree/**/*/dao/*.xml
