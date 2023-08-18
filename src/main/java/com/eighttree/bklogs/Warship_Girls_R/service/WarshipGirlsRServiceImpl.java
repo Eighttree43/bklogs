@@ -7,6 +7,7 @@ import com.eighttree.bklogs.Warship_Girls_R.core.Level9_1;
 import com.eighttree.bklogs.Warship_Girls_R.core.activity1.Ex_10;
 import com.eighttree.bklogs.Warship_Girls_R.dao.WarshipGirlsRDao;
 import com.eighttree.bklogs.Warship_Girls_R.entity.WarshipGirlsR;
+import com.eighttree.bklogs.common.exception.CustomException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -67,7 +68,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();
-                break;
+                throw new CustomException(e.getMessage(), false);
             }
             this.updateHandle(battleTimes, beginDate, warshipGirlsR);
         }
@@ -100,7 +101,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();
-                break;
+                throw new CustomException(e.getMessage(), false);
             }
             this.updateHandle(battleTimes, beginDate, warshipGirlsR);
         }
