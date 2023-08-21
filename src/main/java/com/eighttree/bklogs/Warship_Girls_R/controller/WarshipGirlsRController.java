@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.Objects;
 
 /**
  * WarshipGirlsRController
@@ -27,34 +26,16 @@ public class WarshipGirlsRController {
     @Resource
     WarshipGirlsRService warshipGirlsService;
 
-    private boolean running = false;
-
     @GetMapping("/begin")
     @Parameter(name = "type", description = "关卡名", required = true, example = "level91")
     @Parameter(name = "isContinue", description = "二战", required = true, example = "true")
     public Result<String> begin(@RequestParam("type") String type, @RequestParam("isContinue") boolean isContinue) {
-        try {
-            if (this.running) {
-                return Result.error("正在出征中，不可重复出征！");
-            }
-            if (Objects.equals(type, "level91")) {
-                this.warshipGirlsService.level91(isContinue);
-            } else if (Objects.equals(type, "activity1Ex10")) {
-                this.warshipGirlsService.activity1Ex10();
-            } else {
-                return Result.error("地图未识别");
-            }
-            this.running = true;
-        } catch (Exception e) {
-            this.running = false;
-            log.error(e.getMessage(), e);
-        }
+        this.warshipGirlsService.begin(type, isContinue);
         return Result.ok();
     }
 
     @GetMapping("/stop")
     public Result<String> stop() {
-        this.running = false;
         this.warshipGirlsService.stop();
         return Result.ok();
     }

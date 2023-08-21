@@ -64,6 +64,9 @@ public class BaiduOcr {
         request.body("image=" + imgParam);
 
         try (HttpResponse response = request.execute()) {
+            if (response.getStatus() != 200) {
+                return new ArrayList<>();
+            }
             JSONObject jsonObject = JSONObject.parseObject(response.body());
             if (!jsonObject.containsKey("words_result")) {
                 throw new CustomException("图片识别结果返回值错误", true);

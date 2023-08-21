@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * WarshipGirlsRServiceImpl
@@ -39,26 +40,43 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
 
     @Async("pool1")
     @Override
+    public void begin(String type, boolean isContinue) {
+        try {
+            if (this.threadRun) {
+                throw new CustomException("正在出征中，不可重复出征！", false);
+            }
+            this.threadRun = true;
+            if (Objects.equals(type, "level91")) {
+                this.level91(isContinue);
+            } else if (Objects.equals(type, "activity1Ex10")) {
+                this.activity1Ex10();
+            } else {
+                throw new CustomException("地图未识别", false);
+            }
+        } catch (Exception e) {
+            this.threadRun = false;
+            log.error(e.getMessage(), e);
+        }
+    }
+
     public void level91(boolean isContinue) {
-        this.threadRun = true;
         //战斗次数
         int battleTimes = 0;
         //连接模拟器
         CoreUtils.connection();
         Date beginDate = new Date();
-        WarshipGirlsR warshipGirlsR = new WarshipGirlsR();
-        warshipGirlsR.setTimes(battleTimes);
-
+        WarshipGirlsR r = new WarshipGirlsR();
+        r.setTimes(battleTimes);
         if (isContinue) {
-            warshipGirlsR.setBattleTimes(2);
+            r.setBattleTimes(2);
         } else {
-            warshipGirlsR.setBattleTimes(1);
+            r.setBattleTimes(1);
         }
-        warshipGirlsR.setMapType("主线地图");
-        warshipGirlsR.setMap("9-1");
-        warshipGirlsR.setCreateTime(beginDate);
-        warshipGirlsR.setUpdateTime(beginDate);
-        this.warshipGirlsDao.insert(warshipGirlsR);
+        r.setMapType("主线地图");
+        r.setMap("9-1");
+        r.setCreateTime(beginDate);
+        r.setUpdateTime(beginDate);
+        this.warshipGirlsDao.insert(r);
 
         while (threadRun) {
             battleTimes += 1;
@@ -70,13 +88,11 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
                 CoreUtils.warnWithSound();
                 throw new CustomException(e.getMessage(), false);
             }
-            this.updateHandle(battleTimes, beginDate, warshipGirlsR);
+            this.updateHandle(battleTimes, beginDate, r);
         }
         log.info("==========出征结束===========");
     }
 
-    @Async("pool1")
-    @Override
     public void activity1Ex10() {
         this.threadRun = true;
         //战斗次数
@@ -84,14 +100,14 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         //连接模拟器
         CoreUtils.connection();
         Date beginDate = new Date();
-        WarshipGirlsR warshipGirlsR = new WarshipGirlsR();
-        warshipGirlsR.setTimes(battleTimes);
-        warshipGirlsR.setBattleTimes(2);
-        warshipGirlsR.setMapType("卓越行动");
-        warshipGirlsR.setMap("Ex-10");
-        warshipGirlsR.setCreateTime(beginDate);
-        warshipGirlsR.setUpdateTime(beginDate);
-        this.warshipGirlsDao.insert(warshipGirlsR);
+        WarshipGirlsR r = new WarshipGirlsR();
+        r.setTimes(battleTimes);
+        r.setBattleTimes(2);
+        r.setMapType("卓越行动");
+        r.setMap("Ex-10");
+        r.setCreateTime(beginDate);
+        r.setUpdateTime(beginDate);
+        this.warshipGirlsDao.insert(r);
 
         while (threadRun) {
             battleTimes += 1;
@@ -103,18 +119,18 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
                 CoreUtils.warnWithSound();
                 throw new CustomException(e.getMessage(), false);
             }
-            this.updateHandle(battleTimes, beginDate, warshipGirlsR);
+            this.updateHandle(battleTimes, beginDate, r);
         }
         log.info("==========出征结束===========");
     }
 
-    private void updateHandle(int battleTimes, Date beginDate, WarshipGirlsR warshipGirlsR) {
+    private void updateHandle(int battleTimes, Date beginDate, WarshipGirlsR r) {
         Date endDate = new Date();
         long ms = DateUtil.between(beginDate, endDate, DateUnit.MS) / battleTimes;
         log.info("平均花费时间---- {} ----秒", ms / 1000);
-        warshipGirlsR.setTimes(battleTimes);
-        warshipGirlsR.setUpdateTime(endDate);
-        warshipGirlsR.setAvgTime(ms);
-        this.warshipGirlsDao.updateById(warshipGirlsR);
+        r.setTimes(battleTimes);
+        r.setUpdateTime(endDate);
+        r.setAvgTime(ms);
+        this.warshipGirlsDao.updateById(r);
     }
 }

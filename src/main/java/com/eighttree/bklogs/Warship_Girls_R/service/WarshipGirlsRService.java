@@ -14,14 +14,10 @@ public interface WarshipGirlsRService {
     void stop();
 
     /**
-     * 主线 9-1
+     * 出征
      *
+     * @param type       地图
      * @param isContinue 是否二战
      */
-    void level91(boolean isContinue);
-
-    /**
-     * 卓越行动 Ex-10
-     */
-    void activity1Ex10();
+    void begin(String type, boolean isContinue);
 }
