@@ -65,6 +65,7 @@ public class BaiduOcr {
 
         try (HttpResponse response = request.execute()) {
             if (response.getStatus() != 200) {
+                this.accessToken = null;
                 return new ArrayList<>();
             }
             JSONObject jsonObject = JSONObject.parseObject(response.body());
@@ -73,7 +74,7 @@ public class BaiduOcr {
             }
             JSONArray wordsResult = (JSONArray) jsonObject.get("words_result");
             List<String> result = new ArrayList<>();
-            if (wordsResult != null) {
+            if (wordsResult != null && !wordsResult.isEmpty()) {
                 for (int i = 0; i < wordsResult.size(); i++) {
                     JSONObject o = wordsResult.getJSONObject(i);
                     result.add(o.get("words").toString());
