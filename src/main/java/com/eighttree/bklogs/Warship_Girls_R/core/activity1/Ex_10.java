@@ -63,6 +63,8 @@ public class Ex_10 {
         int maxLimit = 25;
         //执行次数
         int times = 1;
+        //判断完成后是否点击屏幕，防止跳过打捞舰船界面失败
+        boolean click = false;
         //先休眠
         Thread.sleep(20000);
 
@@ -76,13 +78,16 @@ public class Ex_10 {
                 for (int i = 0; i < 5; i++) {
                     CmdUtils.click(Constant.TAP_PINGMU);
                 }
+                click = true;
             }
 
             if (CoreUtils.hasStr(words, "出击准备")) {
                 log.info("战斗完成");
                 return;
             }
-            CmdUtils.click(Constant.TAP_PINGMU);
+            if (click) {
+                CmdUtils.click(Constant.TAP_PINGMU);
+            }
             times += 1;
         }
         throw new CustomException("未正常结束战斗", true);
