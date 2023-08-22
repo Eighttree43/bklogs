@@ -17,14 +17,14 @@ public class BasicExceptionHandler {
 
     @ExceptionHandler(value = Exception.class)
     public Result<?> resolverException(Exception e) {
-        e.printStackTrace();
+        log.error(e.getMessage(), e);
         return Result.error("服务器异常");
     }
 
     @ExceptionHandler(value = CustomException.class)
     public Result<?> resolverCustomException(CustomException e) {
         if (e.isPrintable()) {
-            e.printStackTrace();
+            log.error(e.getMessage(), e);
         }
         return Result.error(e.getMessage());
     }

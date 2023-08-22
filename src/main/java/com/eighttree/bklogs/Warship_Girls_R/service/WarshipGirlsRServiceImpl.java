@@ -8,6 +8,7 @@ import com.eighttree.bklogs.Warship_Girls_R.core.activity1.Ex_10;
 import com.eighttree.bklogs.Warship_Girls_R.dao.WarshipGirlsRDao;
 import com.eighttree.bklogs.Warship_Girls_R.entity.WarshipGirlsR;
 import com.eighttree.bklogs.common.exception.CustomException;
+import com.eighttree.bklogs.common.exception.WarshipGirlsException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -43,7 +44,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
     public void begin(String type, boolean isContinue) {
         try {
             if (this.threadRun) {
-                throw new CustomException("正在出征中，不可重复出征！", false);
+                throw new WarshipGirlsException("正在出征中，不可重复出征！");
             }
             this.threadRun = true;
             if (Objects.equals(type, "level91")) {
@@ -53,6 +54,8 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             } else {
                 throw new CustomException("地图未识别", false);
             }
+        } catch (WarshipGirlsException e) {
+            log.error(e.getMessage(), e);
         } catch (Exception e) {
             this.threadRun = false;
             log.error(e.getMessage(), e);

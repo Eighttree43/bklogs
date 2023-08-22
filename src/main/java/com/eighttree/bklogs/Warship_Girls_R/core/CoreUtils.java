@@ -135,12 +135,14 @@ public class CoreUtils {
         int maxLimit = 25;
         //执行次数
         int times = 1;
+        //判断完成后是否点击屏幕，防止跳过打捞舰船界面失败
+        boolean click = false;
+
         //先休眠
         Thread.sleep(20000);
 
         while (times <= maxLimit) {
             log.info("第" + times + "判断是否结束战斗");
-
             List<String> words = getWords();
 
             if (hasStr(words, "追击")) {
@@ -160,6 +162,7 @@ public class CoreUtils {
                 for (int i = 0; i < 6; i++) {
                     CmdUtils.click(Constant.TAP_PINGMU);
                 }
+                click = true;
             }
 
             if (hasStr(words, "回港")) {
@@ -170,7 +173,10 @@ public class CoreUtils {
                 }
                 return;
             }
-            CmdUtils.click(Constant.TAP_PINGMU);
+            if (click) {
+                CmdUtils.click(Constant.TAP_PINGMU);
+            }
+
             times += 1;
         }
         throw new CustomException("未正常结束战斗", true);
