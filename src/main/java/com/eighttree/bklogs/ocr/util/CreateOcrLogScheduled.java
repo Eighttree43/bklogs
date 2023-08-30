@@ -34,9 +34,9 @@ public class CreateOcrLogScheduled {
     @Scheduled(cron = "0 0/5 * * * ?")
     public void createOcrLog() {
         synchronized (OCR_LOGS) {
-            log.info("======================================================");
+            log.info("======================================");
             log.info("储存文字识别日志，{}条日志", OCR_LOGS.size());
-            log.info("======================================================");
+            log.info("======================================");
             List<OcrLog> ocrLogs = new ArrayList<>(OCR_LOGS);
             OCR_LOGS.clear();
             this.ocrServer.createLog(ocrLogs);
