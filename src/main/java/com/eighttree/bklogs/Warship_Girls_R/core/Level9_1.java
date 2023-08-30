@@ -15,9 +15,9 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class Level9_1 {
 
-    public static void begin(boolean isContinue) throws InterruptedException {
+    public static void begin(boolean isContinue, boolean checkMaxLevelWarship) throws InterruptedException {
         //索敌
-        boolean suoState = CoreUtils.phaseOne();
+        boolean suoState = CoreUtils.phaseOne(checkMaxLevelWarship);
         //选择阵型
         log.info("选择阵型 单横阵");
         if (suoState) {
@@ -35,7 +35,7 @@ public class Level9_1 {
             log.info("继续前进");
             CmdUtils.click(Constant.TAP_QIANJIN);
             //索敌
-            suoState = CoreUtils.phaseOne();
+            suoState = CoreUtils.phaseOne(checkMaxLevelWarship);
             //选择阵型
             if (suoState) {
                 //索敌成功

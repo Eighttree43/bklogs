@@ -20,11 +20,11 @@ import java.util.List;
  */
 @Slf4j
 public class Ex_10 {
-    public static void begin() throws InterruptedException {
+    public static void begin(boolean checkMaxLevelWarship) throws InterruptedException {
         log.info("出击准备");
         CmdUtils.click(Constant.TAP_CHUJIZHUNBEI);
         //索敌
-        boolean suoState = CoreUtils.phaseOne();
+        boolean suoState = CoreUtils.phaseOne(checkMaxLevelWarship);
         //选择阵型
         log.info("选择阵型 梯形阵");
         if (suoState) {
@@ -42,7 +42,7 @@ public class Ex_10 {
         log.info("继续前进");
         CmdUtils.click(Constant.TAP_QIANJIN);
         //索敌
-        suoState = CoreUtils.phaseOne();
+        suoState = CoreUtils.phaseOne(checkMaxLevelWarship);
         //选择阵型
         log.info("选择阵型 梯形阵");
         if (suoState) {

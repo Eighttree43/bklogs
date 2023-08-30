@@ -41,16 +41,16 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
 
     @Async("pool1")
     @Override
-    public void begin(String type, boolean isContinue) {
+    public void begin(String type, boolean isContinue, boolean checkMaxLevelWarship) {
         try {
             if (this.threadRun) {
                 throw new WarshipGirlsException("正在出征中，不可重复出征！");
             }
             this.threadRun = true;
             if (Objects.equals(type, "level91")) {
-                this.level91(isContinue);
+                this.level91(isContinue, checkMaxLevelWarship);
             } else if (Objects.equals(type, "activity1Ex10")) {
-                this.activity1Ex10();
+                this.activity1Ex10(checkMaxLevelWarship);
             } else {
                 throw new CustomException("地图未识别", false);
             }
@@ -62,7 +62,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         }
     }
 
-    public void level91(boolean isContinue) {
+    public void level91(boolean isContinue, boolean checkMaxLevelWarship) {
         //战斗次数
         int battleTimes = 0;
         //连接模拟器
@@ -76,7 +76,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             r.setBattleTimes(1);
         }
         r.setMapType("主线地图");
-        r.setMap("9-1");
+        r.setMap("9-1-b");
         r.setCreateTime(beginDate);
         r.setUpdateTime(beginDate);
         this.warshipGirlsDao.insert(r);
@@ -85,7 +85,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             battleTimes += 1;
             log.info("==========开始第" + battleTimes + "次战斗===========");
             try {
-                Level9_1.begin(isContinue);
+                Level9_1.begin(isContinue, checkMaxLevelWarship);
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();
@@ -96,7 +96,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
         log.info("==========出征结束===========");
     }
 
-    public void activity1Ex10() {
+    public void activity1Ex10(boolean checkMaxLevelWarship) {
         this.threadRun = true;
         //战斗次数
         int battleTimes = 0;
@@ -116,7 +116,7 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             battleTimes += 1;
             log.info("==========开始第" + battleTimes + "次战斗===========");
             try {
-                Ex_10.begin();
+                Ex_10.begin(checkMaxLevelWarship);
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();

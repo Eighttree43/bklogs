@@ -74,7 +74,7 @@ public class CoreUtils {
      *
      * @return 索敌状态值
      */
-    public static boolean phaseOne() {
+    public static boolean phaseOne(boolean checkMaxLevelWarship) {
         log.info("开始索敌");
         //执行次数上限
         int maxLimit = 10;
@@ -88,10 +88,12 @@ public class CoreUtils {
                 throw new CustomException("发现大破船只", true);
             }
 
-            //极易误判
-            if (hasStr(words, "LV.110") || hasStr(words, "Lv.110")) {
-                log.info("发现满级战舰");
-                throw new CustomException("发现满级战舰", true);
+            if (checkMaxLevelWarship) {
+                //极易误判
+                if (hasStr(words, "LV.110") || hasStr(words, "Lv.110")) {
+                    log.info("发现满级战舰");
+                    throw new CustomException("发现满级战舰", true);
+                }
             }
 
             if (hasStr(words, "开始出征")) {

@@ -16,8 +16,9 @@ public interface WarshipGirlsRService {
     /**
      * 出征
      *
-     * @param type       地图
-     * @param isContinue 是否二战
+     * @param type                 地图
+     * @param isContinue           是否二战
+     * @param checkMaxLevelWarship 是否检测满级战舰
      */
-    void begin(String type, boolean isContinue);
+    void begin(String type, boolean isContinue, boolean checkMaxLevelWarship);
 }

@@ -29,8 +29,12 @@ public class WarshipGirlsRController {
     @GetMapping("/begin")
     @Parameter(name = "type", description = "关卡名", required = true, example = "level91")
     @Parameter(name = "isContinue", description = "二战", required = true, example = "true")
-    public Result<String> begin(@RequestParam("type") String type, @RequestParam("isContinue") boolean isContinue) {
-        this.warshipGirlsService.begin(type, isContinue);
+    @Parameter(name = "checkMaxLevelWarship", description = "是否检测满级战舰", required = true, example = "false")
+    public Result<String> begin(
+            @RequestParam("type") String type,
+            @RequestParam("isContinue") boolean isContinue,
+            @RequestParam("checkMaxLevelWarship") boolean checkMaxLevelWarship) {
+        this.warshipGirlsService.begin(type, isContinue, checkMaxLevelWarship);
         return Result.ok();
     }
 
