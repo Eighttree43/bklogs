@@ -1,17 +1,17 @@
 package com.eighttree.bklogs.Warship_Girls_R.core;
 
-import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.io.FileUtil;
 import com.eighttree.bklogs.common.exception.CustomException;
-import com.eighttree.bklogs.ocr.core.BaiduOcr;
+import com.eighttree.bklogs.ocr.service.OcrServer;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 
+import javax.annotation.PostConstruct;
+import javax.annotation.Resource;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.InputStream;
 import java.util.List;
 
 /**
@@ -21,7 +21,18 @@ import java.util.List;
  * @since 2023-07-28 15:49
  */
 @Slf4j
+@Component
 public class CoreUtils {
+    @Resource
+    OcrServer ocrServer;
+    private static CoreUtils util;
+
+    @PostConstruct
+    public void init() {
+        util = this;
+        util.ocrServer = this.ocrServer;
+    }
+
     /**
      * 播放告警音
      */
@@ -46,11 +57,7 @@ public class CoreUtils {
     public static List<String> getWords() {
         //截图
         CmdUtils.screenshot(Constant.IMG_PATH);
-        InputStream in = FileUtil.getInputStream(FileUtil.file(Constant.IMG_PATH));
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        //灰度处理
-        ImgUtil.gray(in, out);
-        return new BaiduOcr().getWords(out.toByteArray());
+        return util.ocrServer.recognitionText(FileUtil.file(Constant.IMG_PATH));
     }
 
     /**
