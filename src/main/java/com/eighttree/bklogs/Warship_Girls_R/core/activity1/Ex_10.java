@@ -36,7 +36,7 @@ public class Ex_10 {
             CmdUtils.click(Constant.TAP_TIXINGZHEN);
         }
         //战斗
-        CoreUtils.phaseTwo(false);
+        CoreUtils.phaseTwo(false, null);
 
 
         log.info("继续前进");

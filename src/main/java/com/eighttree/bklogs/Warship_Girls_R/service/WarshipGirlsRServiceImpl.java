@@ -3,6 +3,7 @@ package com.eighttree.bklogs.Warship_Girls_R.service;
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
 import com.eighttree.bklogs.Warship_Girls_R.core.CoreUtils;
+import com.eighttree.bklogs.Warship_Girls_R.core.Level8_5;
 import com.eighttree.bklogs.Warship_Girls_R.core.Level9_1;
 import com.eighttree.bklogs.Warship_Girls_R.core.activity1.Ex_10;
 import com.eighttree.bklogs.Warship_Girls_R.dao.WarshipGirlsRDao;
@@ -51,6 +52,8 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
                 this.level91(isContinue, checkMaxLevelWarship);
             } else if (Objects.equals(type, "activity1Ex10")) {
                 this.activity1Ex10(checkMaxLevelWarship);
+            } else if (Objects.equals(type, "level85")) {
+                this.level85(isContinue, checkMaxLevelWarship);
             } else {
                 throw new CustomException("地图未识别", false);
             }
@@ -86,6 +89,40 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             log.info("==========开始第" + battleTimes + "次战斗===========");
             try {
                 Level9_1.begin(isContinue, checkMaxLevelWarship);
+            } catch (Exception e) {
+                log.error(e.getMessage(), e);
+                CoreUtils.warnWithSound();
+                throw new CustomException(e.getMessage(), false);
+            }
+            this.updateHandle(battleTimes, beginDate, r);
+        }
+        log.info("==========出征结束===========");
+    }
+
+    public void level85(boolean isContinue, boolean checkMaxLevelWarship) {
+        //战斗次数
+        int battleTimes = 0;
+        //连接模拟器
+        CoreUtils.connection();
+        Date beginDate = new Date();
+        WarshipGirlsR r = new WarshipGirlsR();
+        r.setTimes(battleTimes);
+        if (isContinue) {
+            r.setBattleTimes(2);
+        } else {
+            r.setBattleTimes(1);
+        }
+        r.setMapType("主线地图");
+        r.setMap("8-5-a");
+        r.setCreateTime(beginDate);
+        r.setUpdateTime(beginDate);
+        this.warshipGirlsDao.insert(r);
+
+        while (threadRun) {
+            battleTimes += 1;
+            log.info("==========开始第" + battleTimes + "次战斗===========");
+            try {
+                Level8_5.begin(isContinue, checkMaxLevelWarship);
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
                 CoreUtils.warnWithSound();

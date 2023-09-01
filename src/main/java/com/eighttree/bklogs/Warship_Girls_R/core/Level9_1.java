@@ -29,7 +29,7 @@ public class Level9_1 {
             CmdUtils.click(Constant.TAP_DANHENGZHEN);
         }
         //战斗
-        CoreUtils.phaseTwo(false);
+        CoreUtils.phaseTwo(false, null);
 
         if (isContinue) {
             log.info("继续前进");
@@ -46,7 +46,7 @@ public class Level9_1 {
                 CmdUtils.click(Constant.TAP_DANHENGZHEN);
             }
             //战斗
-            CoreUtils.phaseTwo(false);
+            CoreUtils.phaseTwo(false, null);
         }
 
         log.info("撤退回港");

@@ -138,7 +138,7 @@ public class CoreUtils {
      *
      * @param isContinue 是否夜战
      */
-    public static void phaseTwo(boolean isContinue) throws InterruptedException {
+    public static void phaseTwo(boolean isContinue, Integer fightTime) throws InterruptedException {
         log.info("开始战斗");
         //执行次数上限
         int maxLimit = 25;
@@ -148,7 +148,10 @@ public class CoreUtils {
         boolean click = false;
 
         //先休眠
-        Thread.sleep(20000);
+        if (fightTime == null) {
+            fightTime = 20000;
+        }
+        Thread.sleep(fightTime);
 
         while (times <= maxLimit) {
             log.info("第" + times + "判断是否结束战斗");
@@ -159,6 +162,7 @@ public class CoreUtils {
                 if (isContinue) {
                     log.info("进入夜战");
                     CmdUtils.click(Constant.TAP_QIANJIN);
+                    Thread.sleep(10000);
                 } else {
                     log.info("放弃夜战");
                     CmdUtils.click(Constant.TAP_FANGQI);
