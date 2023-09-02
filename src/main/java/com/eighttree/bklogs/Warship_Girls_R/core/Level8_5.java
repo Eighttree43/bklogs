@@ -28,13 +28,13 @@ public class Level8_5 {
         if (suoState) {
             //索敌成功
             CmdUtils.click(Constant.TAP_KAISHIZHANDOU);
-            CmdUtils.click(Constant.TAP_TIXINGZHEN);
+            CmdUtils.click(Constant.TAP_FUZONGZHEN);
         } else {
             //索敌失败
-            CmdUtils.click(Constant.TAP_TIXINGZHEN);
+            CmdUtils.click(Constant.TAP_FUZONGZHEN);
         }
         //战斗
-        CoreUtils.phaseTwo(false, 15000);
+        CoreUtils.phaseTwo(true, 15000);
 
         if (isContinue) {
             log.info("继续前进");
@@ -81,9 +81,6 @@ public class Level8_5 {
 
             if (hasStr(words, "战斗结果")) {
                 log.info("战斗结算中...");
-                for (int i = 0; i < 5; i++) {
-                    CmdUtils.click(Constant.TAP_PINGMU);
-                }
                 click = true;
             }
 
