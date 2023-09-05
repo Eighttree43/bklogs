@@ -68,6 +68,9 @@ public class CoreUtils {
     }
 
     public static boolean hasStr(List<String> list, String str) {
+        if (list == null || list.isEmpty()) {
+            return true;
+        }
         for (String s : list) {
             if (s.contains(str)) {
                 return true;
@@ -93,6 +96,10 @@ public class CoreUtils {
 
             if (hasStr(words, "大破")) {
                 throw new CustomException("发现大破船只", true);
+            }
+
+            if (hasStr(words, "舰队遭受严重损害")) {
+                throw new CustomException("旗舰大破", true);
             }
 
             if (checkMaxLevelWarship) {
