@@ -1,5 +1,7 @@
 package com.eighttree.bklogs.Warship_Girls_R.service;
 
+import java.util.Map;
+
 /**
  * WarshipGirlsRService
  *
@@ -21,4 +23,11 @@ public interface WarshipGirlsRService {
      * @param checkMaxLevelWarship 是否检测满级战舰
      */
     void begin(String type, boolean isContinue, boolean checkMaxLevelWarship);
+
+    /**
+     * 数据分析
+     *
+     * @return 数据分析
+     */
+    Map<String, Object> dataAnalysis();
 }

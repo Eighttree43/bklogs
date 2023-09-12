@@ -2,6 +2,7 @@ package com.eighttree.bklogs.Warship_Girls_R.service;
 
 import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.eighttree.bklogs.Warship_Girls_R.core.CoreUtils;
 import com.eighttree.bklogs.Warship_Girls_R.core.Level8_5;
 import com.eighttree.bklogs.Warship_Girls_R.core.Level9_1;
@@ -10,12 +11,19 @@ import com.eighttree.bklogs.Warship_Girls_R.dao.WarshipGirlsRDao;
 import com.eighttree.bklogs.Warship_Girls_R.entity.WarshipGirlsR;
 import com.eighttree.bklogs.common.exception.CustomException;
 import com.eighttree.bklogs.common.exception.WarshipGirlsException;
+import com.eighttree.bklogs.ocr.dao.OcrLogDao;
+import com.eighttree.bklogs.ocr.entity.OcrLog;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -34,6 +42,8 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
 
     @Resource
     WarshipGirlsRDao warshipGirlsDao;
+    @Resource
+    OcrLogDao ocrLogDao;
 
     @Override
     public void stop() {
@@ -63,6 +73,56 @@ public class WarshipGirlsRServiceImpl implements WarshipGirlsRService {
             this.threadRun = false;
             log.error(e.getMessage(), e);
         }
+    }
+
+    @Override
+    public Map<String, Object> dataAnalysis() {
+        Map<String, Object> result = new HashMap<>();
+
+        List<OcrLog> ocrLogs = this.ocrLogDao.selectList(new LambdaQueryWrapper<>());
+        if (!ocrLogs.isEmpty()) {
+            Map<Character, Integer> charCount = new HashMap<>();
+            for (OcrLog ocrLog : ocrLogs) {
+                String words = ocrLog.getWords();
+                char[] chars = words.toCharArray();
+                for (char c : chars) {
+                    if (isChinese(c)) {
+                        if (charCount.containsKey(c)) {
+                            charCount.put(c, charCount.get(c) + 1);
+                        } else {
+                            charCount.put(c, 1);
+                        }
+                    }
+                }
+            }
+            Iterator<Map.Entry<Character, Integer>> i = charCount.entrySet().iterator();
+            class CharCount {
+                public final Character c;
+                public final Integer i;
+
+                public CharCount(Character c, Integer i) {
+                    this.c = c;
+                    this.i = i;
+                }
+            }
+            List<CharCount> list = new ArrayList<>();
+            while (i.hasNext()) {
+                Map.Entry<Character, Integer> entry = i.next();
+                CharCount c = new CharCount(entry.getKey(), entry.getValue());
+                list.add(c);
+            }
+            list.sort((o1, o2) -> o2.i.compareTo(o1.i));
+            result.put("字符统计", list);
+        }
+        return result;
+    }
+
+    private boolean isChinese(char c) {
+        Character.UnicodeBlock ub = Character.UnicodeBlock.of(c);
+        return ub == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS
+                || ub == Character.UnicodeBlock.CJK_COMPATIBILITY_IDEOGRAPHS
+                || ub == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A
+                || ub == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_B;
     }
 
     public void level91(boolean isContinue, boolean checkMaxLevelWarship) {

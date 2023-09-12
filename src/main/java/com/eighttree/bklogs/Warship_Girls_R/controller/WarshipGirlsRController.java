@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.util.Map;
 
 /**
  * WarshipGirlsRController
@@ -42,6 +43,12 @@ public class WarshipGirlsRController {
     public Result<String> stop() {
         this.warshipGirlsService.stop();
         return Result.ok();
+    }
+
+    @GetMapping("/dataAnalysis")
+    public Result<Map<String, Object>> dataAnalysis() {
+
+        return Result.ok(this.warshipGirlsService.dataAnalysis());
     }
 
 }
