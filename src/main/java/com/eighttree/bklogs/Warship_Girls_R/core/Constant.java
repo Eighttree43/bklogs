@@ -7,7 +7,7 @@ package com.eighttree.bklogs.Warship_Girls_R.core;
  * @since 2023-07-28 13:42
  */
 public class Constant {
-    public static final String MUMU_ADDRESS = "127.0.0.1:7555";
+    public static final String MUMU_ADDRESS = "127.0.0.1:16384";
 
     /**
      * 点击屏幕

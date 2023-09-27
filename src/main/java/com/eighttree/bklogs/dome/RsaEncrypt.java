@@ -28,7 +28,7 @@ public class RsaEncrypt {
 
     public static void main(String[] args) {
 //        genKeyPair();
-        String s = "431267212Xz.";
+        String s = "miniapp!@#QWE";
         try {
             String s1 = encrypt(s, PUBLIC_KEY_STRING);
             log.info("加密后：{}", s1);
