@@ -12,39 +12,48 @@ public class Constant {
     /**
      * 点击屏幕
      */
-    public static final String TAP_PINGMU = "753 529";
+//    public static final String TAP_PINGMU = "753 529";
+    public static final String TAP_PINGMU = "910 65";
     /**
      * 开始出征
      */
-    public static final String TAP_KAISHICHUZHENG = "1694 1003";
+//    public static final String TAP_KAISHICHUZHENG = "1694 1003";
+    public static final String TAP_KAISHICHUZHENG = "1122 672";
     /**
      * 复纵阵
      */
-    public static final String TAP_FUZONGZHEN = "1358 429";
+//    public static final String TAP_FUZONGZHEN = "1358 429";
+    public static final String TAP_FUZONGZHEN = "949 289";
     /**
      * 单横阵
      */
-    public static final String TAP_DANHENGZHEN = "1358 972";
+//    public static final String TAP_DANHENGZHEN = "1358 972";
+    public static final String TAP_DANHENGZHEN = "1000 528";
     /**
      * 梯形阵
      */
-    public static final String TAP_TIXINGZHEN = "1248 760";
+//    public static final String TAP_TIXINGZHEN = "1248 760";
+    public static final String TAP_TIXINGZHEN = "906 535";
     /**
      * 放弃 回港
      */
-    public static final String TAP_FANGQI = "1255 698";
+//    public static final String TAP_FANGQI = "1255 698";
+    public static final String TAP_FANGQI = "840 467";
     /**
      * 前进 追击
      */
-    public static final String TAP_QIANJIN = "664 700";
+//    public static final String TAP_QIANJIN = "664 700";
+    public static final String TAP_QIANJIN = "439 465";
     /**
      * 撤退
      */
-    public static final String TAP_CHETUI = "1407 996";
+//    public static final String TAP_CHETUI = "1407 996";
+    public static final String TAP_CHETUI = "942 670";
     /**
      * 开始战斗
      */
-    public static final String TAP_KAISHIZHANDOU = "1694 1003";
+//    public static final String TAP_KAISHIZHANDOU = "1694 1003";
+    public static final String TAP_KAISHIZHANDOU = "1152 661";
     /**
      * 瞄准
      */
@@ -52,7 +61,8 @@ public class Constant {
     /**
      * 出击准备
      */
-    public static final String TAP_CHUJIZHUNBEI = "1636 885";
+//    public static final String TAP_CHUJIZHUNBEI = "1636 885";
+    public static final String TAP_CHUJIZHUNBEI = "1112 615";
     /**
      * 图片地址
      */

@@ -114,6 +114,10 @@ public class CoreUtils {
                 CmdUtils.click(Constant.TAP_KAISHICHUZHENG);
             }
 
+            if (hasStr(words, "出征准备")) {
+                CmdUtils.click(Constant.TAP_CHUJIZHUNBEI);
+            }
+
             if (hasStr(words, "开始战斗")) {
                 log.info("索敌成功");
                 return true;
