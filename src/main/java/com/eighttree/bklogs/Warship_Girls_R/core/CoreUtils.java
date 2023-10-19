@@ -104,7 +104,7 @@ public class CoreUtils {
 
             if (checkMaxLevelWarship) {
                 //极易误判
-                if (hasStr(words, "LV.110") || hasStr(words, "Lv.110")) {
+                if (hasStr(words, "LV.110") || hasStr(words, "Lv.110") || hasStr(words, "Ly.110")) {
                     log.info("发现满级战舰");
                     throw new CustomException("发现满级战舰", true);
                 }
