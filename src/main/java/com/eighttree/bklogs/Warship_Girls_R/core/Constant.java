@@ -13,7 +13,7 @@ public class Constant {
      * 点击屏幕
      */
 //    public static final String TAP_PINGMU = "753 529";
-    public static final String TAP_PINGMU = "910 65";
+    public static final String TAP_PINGMU = "534 155";
     /**
      * 开始出征
      */
