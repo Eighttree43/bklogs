@@ -202,6 +202,7 @@ public class CoreUtils {
             }
 
             times += 1;
+            Thread.sleep(2000);
         }
         throw new CustomException("未正常结束战斗", true);
     }

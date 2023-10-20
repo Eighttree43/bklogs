@@ -28,12 +28,12 @@ public class Constant {
      * 单横阵
      */
 //    public static final String TAP_DANHENGZHEN = "1358 972";
-    public static final String TAP_DANHENGZHEN = "1000 528";
+    public static final String TAP_DANHENGZHEN = "917 646";
     /**
      * 梯形阵
      */
 //    public static final String TAP_TIXINGZHEN = "1248 760";
-    public static final String TAP_TIXINGZHEN = "906 535";
+    public static final String TAP_TIXINGZHEN = "1000 528";
     /**
      * 放弃 回港
      */
