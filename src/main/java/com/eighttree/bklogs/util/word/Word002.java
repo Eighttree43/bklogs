@@ -19,41 +19,27 @@ public class Word002 {
         Word07Writer word = WordUtil.getWriter(new File("E:\\tttttt\\123.docx"));
         //获取段落
         List<XWPFParagraph> paragraphs = word.getDoc().getParagraphs();
-        //标题所在段落
-        String title = null;
-        boolean isOk = false;
-
+        //找到起始和结束点
+        int beginIndex = 0, endIndex = 0;
         for (int i = 0; i < paragraphs.size(); i++) {
-            //获取段落文字
             String text = getText(paragraphs.get(i));
+            if (text.contains("社区综合信息管理系统")) {
+                beginIndex = i;
+            }
+            if (text.contains("数据库表总清单")) {
+                endIndex = i;
+                break;
+            }
+        }
 
-            if (text.contains("程序功能描述")) {
-                int x = 2;
-                while (title == null) {
-                    title = getText(paragraphs.get(i - x));
-                    x++;
-                }
-                isOk = true;
-                continue;
-            }
-            if (text.contains("输入：") && isOk) {
+        for (int i = beginIndex; i <= endIndex; i++) {
+            if (!paragraphs.get(i).getRuns().isEmpty()) {
+                //获取段落文字
+                String text = getText(paragraphs.get(i));
+
                 List<XWPFRun> runs = paragraphs.get(i).getRuns();
                 runs.get(runs.size() - 1).addBreak();
-                runs.get(runs.size() - 1).setText("表前缀" + title + "-输入");
-                continue;
-            }
-            if (text.contains("输出：") && isOk) {
-                List<XWPFRun> runs = paragraphs.get(i).getRuns();
-                runs.get(runs.size() - 1).addBreak();
-                runs.get(runs.size() - 1).setText("表前缀" + title + "-输出");
-                continue;
-            }
-            if (text.contains("界面设计") && isOk) {
-                List<XWPFRun> runs = paragraphs.get(i).getRuns();
-                runs.get(runs.size() - 1).addBreak();
-                runs.get(runs.size() - 1).setText("图前缀" + title);
-                isOk = false;
-                title = null;
+                runs.get(runs.size() - 1).setText("表前缀" + text);
             }
         }
         word.setDestFile(new File("E:\\tttttt\\1234.docx"));
