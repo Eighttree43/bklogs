@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eighttree.bklogs.kingbase.dao.TableTestOneDao">
+
+    <insert id="createOne">
+        insert into table_test_one(name, `age`, `start`)
+            value (#{tableTestOne.name}, #{tableTestOne.age}, #{tableTestOne.start})
+    </insert>
+    <select id="selectList" resultType="com.eighttree.bklogs.kingbase.entity.TableTestOne">
+        select *
+        from table_test_one
+        <where>
+            <if test="tableTestOne.name != null and tableTestOne.name != ''">
+                and name like concat('%', #{tableTestOne.name}, '%')
+            </if>
+            <if test="tableTestOne.age != null">
+                and age &gt; #{tableTestOne.age}
+            </if>
+        </where>
+    </select>
+</mapper>

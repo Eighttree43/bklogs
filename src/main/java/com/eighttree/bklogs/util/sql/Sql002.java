@@ -15,10 +15,10 @@ import java.util.List;
  */
 public class Sql002 {
     public static void main(String[] args) {
-//        String sqlPath = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\yitian_test" + "\\table.sql";
-//        String sqlPath1 = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\yitian_test" + "\\table_new.sql";
-        String sqlPath = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\yitian_test\\ALTER_SQL" + "\\table_constraint_alter.sql";
-        String sqlPath1 = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\yitian_test\\ALTER_SQL" + "\\table_constraint_alter_new.sql";
+        String sqlPath = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\zentaocompany" + "\\table.sql";
+        String sqlPath1 = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\zentaocompany" + "\\table_new.sql";
+//        String sqlPath = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\zentaocompany\\ALTER_SQL" + "\\table_constraint_alter.sql";
+//        String sqlPath1 = "E:\\work\\KingBase\\sql\\开发平台转换后sql\\zentaocompany\\ALTER_SQL" + "\\table_constraint_alter_new.sql";
 
         File sql = new File(sqlPath);
 
