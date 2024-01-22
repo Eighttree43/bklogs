@@ -22,4 +22,6 @@ public class TableTestOne {
     Date updateTime;
     Integer age;
     Date start;
+    String type;
+    Double score;
 }

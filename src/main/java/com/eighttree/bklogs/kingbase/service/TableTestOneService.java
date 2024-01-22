@@ -14,4 +14,5 @@ public interface TableTestOneService {
 
     void createOne(TableTestOne tableTestOne);
     List<TableTestOne> selectList(TableTestOne tableTestOne);
+    void update(TableTestOne tableTestOne);
 }

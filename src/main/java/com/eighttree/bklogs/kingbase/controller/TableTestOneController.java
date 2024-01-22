@@ -35,4 +35,10 @@ public class TableTestOneController {
     public Result<List<TableTestOne>> selectList(@RequestBody TableTestOne tableTestOne) {
         return Result.ok(this.tableTestOneService.selectList(tableTestOne));
     }
+
+    @PostMapping("update")
+    public Result<String> update(@RequestBody TableTestOne tableTestOne) {
+        this.tableTestOneService.update(tableTestOne);
+        return Result.ok();
+    }
 }

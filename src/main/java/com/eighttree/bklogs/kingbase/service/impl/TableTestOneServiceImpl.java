@@ -29,7 +29,11 @@ public class TableTestOneServiceImpl implements TableTestOneService {
 
     @Override
     public List<TableTestOne> selectList(TableTestOne tableTestOne) {
-        redisService.set("aaaa", "123456");
         return this.tableTestOneDao.selectList(tableTestOne);
+    }
+
+    @Override
+    public void update(TableTestOne tableTestOne) {
+        this.tableTestOneDao.updateById(tableTestOne);
     }
 }
