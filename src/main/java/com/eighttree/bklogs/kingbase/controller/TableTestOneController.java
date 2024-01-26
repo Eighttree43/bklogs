@@ -4,9 +4,11 @@ import com.eighttree.bklogs.common.result.Result;
 import com.eighttree.bklogs.kingbase.entity.TableTestOne;
 import com.eighttree.bklogs.kingbase.service.TableTestOneService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
@@ -39,6 +41,12 @@ public class TableTestOneController {
     @PostMapping("update")
     public Result<String> update(@RequestBody TableTestOne tableTestOne) {
         this.tableTestOneService.update(tableTestOne);
+        return Result.ok();
+    }
+
+    @DeleteMapping("delete")
+    public Result<String> delete(@RequestParam("id") Long id) {
+        this.tableTestOneService.deleteById(id);
         return Result.ok();
     }
 }
