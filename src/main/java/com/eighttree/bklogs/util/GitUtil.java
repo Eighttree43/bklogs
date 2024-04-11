@@ -2,10 +2,13 @@ package com.eighttree.bklogs.util;
 
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
+import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -43,24 +46,49 @@ public class GitUtil {
         map.put("provider", "cas3");
         map.put("skip_confirmation", "true");
 
-        JSONObject jo =  JSONObject.from(map);
+        JSONObject jo = JSONObject.from(map);
         String str = jo.toString();
 
         HttpResponse response = HttpRequest.post(K_URL + "/users")
-                .header("PRIVATE-TOKEN",K_TOKEN)
+                .header("PRIVATE-TOKEN", K_TOKEN)
                 .body(str)
                 .execute();
         System.out.println(response.body());
     }
-    private void listUsers(){
+
+    private void listUsers() {
         HttpResponse response = HttpRequest.get(Y_URL + "/users?search=123trtv")
-                .header("PRIVATE-TOKEN",Y_TOKEN)
+                .header("PRIVATE-TOKEN", Y_TOKEN)
                 .execute();
         System.out.println(response);
     }
 
     public static void main(String[] args) {
-        GitUtil g = new GitUtil();
-        g.createUser();
+        tong();
+    }
+
+    /**
+     * 统计代码行数
+     */
+    private static void tong() {
+        String topGroupId = "2310";
+        List<String> groupIds = new ArrayList<>();
+        getAllGroup(topGroupId, groupIds);
+        System.out.println(groupIds);
+    }
+
+    private static void getAllGroup(String groupId, List<String> groupIds) {
+        HttpResponse response = HttpRequest.get(Y_URL + "/groups/" + groupId + "/subgroups")
+                .header("PRIVATE-TOKEN", Y_TOKEN)
+                .execute();
+        String body = response.body();
+        JSONArray array = JSONArray.parseArray(body);
+        if (array != null && !array.isEmpty()) {
+            for (Object o : array) {
+                JSONObject group = JSONObject.from(o);
+                getAllGroup(group.getString("id"), groupIds);
+            }
+        }
+        groupIds.add(groupId);
     }
 }

@@ -1,5 +1,6 @@
 package com.eighttree.bklogs.util.sql;
 
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +26,7 @@ import java.util.Map;
 public class Sql001 {
     public static void main(String[] args) throws Exception {
         String driver = "com.mysql.cj.jdbc.Driver";
-        String url = "jdbc:mysql://192.168.184.34:3306/low_code?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true&&zeroDateTimeBehavior=convertToNull";
+        String url = "jdbc:mysql://192.168.184.34:3306/yitian_pre?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true&&zeroDateTimeBehavior=convertToNull";
         String user = "root";
         String password = "Jpc3*iOiJr%W7lcm";
         //获取数据库链接
@@ -35,12 +36,15 @@ public class Sql001 {
         DatabaseMetaData metaData = connection.getMetaData();
         log.info("获取数据表中...");
         // 获取所有表
-        ResultSet tableResultSet = metaData.getTables(null, null, "%", new String[]{"TABLE"});
+        ResultSet tableResultSet = metaData.getTables(null, null, "infra_%", new String[]{"TABLE"});
         log.info("字段处理中...");
         List<List<String>> hang = new ArrayList<>();
+        List<List<String>> tableList = new ArrayList<>();
         while (tableResultSet.next()) {
             String tableName = tableResultSet.getString("TABLE_NAME");
-            hang.add(Collections.singletonList(tableName));
+            String tableComment = tableResultSet.getString("REMARKS");
+            hang.add(Collections.singletonList(StrUtil.isEmpty(tableComment) ? tableName : tableComment));
+            tableList.add(Arrays.asList(tableComment, tableName));
             // 获取表字段结构
             ResultSet columnResultSet = metaData.getColumns(null, "%", tableName, "%");
 
@@ -57,8 +61,8 @@ public class Sql001 {
             }
         }
         log.info("写出到文件中...");
-        ExcelWriter writer = ExcelUtil.getWriter("E:\\tttttt\\低代码.xlsx");
-        writer.write(hang);
+        ExcelWriter writer = ExcelUtil.getWriter("E:\\tttttt\\翼填.xlsx");
+        writer.write(hang).write(tableList);
         writer.close();
         log.info("执行完成！");
     }
