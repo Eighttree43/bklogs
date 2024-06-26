@@ -51,7 +51,7 @@ public class Code1026 {
         }
     }
 
-    private static int m = 0;
+    private int m = 0;
 
     public int maxAncestorDiff(TreeNode root) {
         dfs(root, root.val, root.val);
