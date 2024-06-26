@@ -16,7 +16,7 @@ import java.util.List;
  */
 public class Word002 {
     public static void main(String[] args) {
-        Word07Writer word = WordUtil.getWriter(new File("E:\\tttttt\\123.docx"));
+        Word07Writer word = WordUtil.getWriter(new File("E:\\tttttt\\研发云CodeFree.docx"));
         //获取段落
         List<XWPFParagraph> paragraphs = word.getDoc().getParagraphs();
         //找到起始和结束点
