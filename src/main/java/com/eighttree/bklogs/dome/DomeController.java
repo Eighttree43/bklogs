@@ -35,6 +35,15 @@ public class DomeController {
     @Resource
     private RedisService<String> redisService;
 
+    public void dome() {
+        redisService.set("关键字", "值");
+
+        redisService.set("关键字", "修改值");
+
+        redisService.get("关键字");
+
+        redisService.delete("关键字");
+    }
 
     @GetMapping("/authorize")
     public void authorize(String redirect_uri) {
