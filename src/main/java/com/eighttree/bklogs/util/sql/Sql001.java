@@ -25,10 +25,10 @@ import java.util.Map;
 @Slf4j
 public class Sql001 {
     public static void main(String[] args) throws Exception {
-        String driver = "com.mysql.cj.jdbc.Driver";
-        String url = "jdbc:mysql://192.168.184.34:3306/yitian_pre?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true&&zeroDateTimeBehavior=convertToNull";
-        String user = "root";
-        String password = "Jpc3*iOiJr%W7lcm";
+        String driver = "com.kingbase8.Driver";
+        String url = "jdbc:kingbase8://127.0.0.1:54321/dataelit?currentSchema=pro&stringtype=unspecified";
+        String user = "system";
+        String password = "431267212";
         //获取数据库链接
         Class.forName(driver);
         Connection connection = DriverManager.getConnection(url, user, password);
@@ -36,7 +36,7 @@ public class Sql001 {
         DatabaseMetaData metaData = connection.getMetaData();
         log.info("获取数据表中...");
         // 获取所有表
-        ResultSet tableResultSet = metaData.getTables(null, null, "infra_%", new String[]{"TABLE"});
+        ResultSet tableResultSet = metaData.getTables(null, null, "little_%", new String[]{"TABLE"});
         log.info("字段处理中...");
         List<List<String>> hang = new ArrayList<>();
         List<List<String>> tableList = new ArrayList<>();
@@ -56,12 +56,12 @@ public class Sql001 {
                 String columnType = columnResultSet.getString("TYPE_NAME");
                 // 描述
                 String remarks = columnResultSet.getString("REMARKS");
-                hang.add(Arrays.asList(String.valueOf(i), remarks, columnName, columnType));
+                hang.add(Arrays.asList(columnName, columnType, "否", null, null, remarks));
                 i++;
             }
         }
         log.info("写出到文件中...");
-        ExcelWriter writer = ExcelUtil.getWriter("E:\\tttttt\\翼填.xlsx");
+        ExcelWriter writer = ExcelUtil.getWriter("C:\\AAA\\tttttt\\123.xlsx");
         writer.write(hang).write(tableList);
         writer.close();
         log.info("执行完成！");

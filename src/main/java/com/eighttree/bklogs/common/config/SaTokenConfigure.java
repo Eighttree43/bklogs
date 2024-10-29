@@ -46,7 +46,7 @@ public class SaTokenConfigure implements WebMvcConfigurer {
      * @return 接口
      */
     private List<String> excludePath() {
-        return Arrays.asList("/swagger-ui/**", "/swagger-resources/**", "/v2/api-docs/**", "/openApi/**", "/api/dome/authorize/**", "/api/dome/token/**");
+        return Arrays.asList("/swagger-ui/**", "/swagger-resources/**", "/v2/api-docs/**", "/openApi/**", "/api/dome/authorize/**", "/api/dome/token/**","/api/sudokuNotes/**");
     }
 
 }

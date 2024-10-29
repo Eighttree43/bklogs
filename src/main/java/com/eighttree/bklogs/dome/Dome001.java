@@ -1,7 +1,12 @@
 package com.eighttree.bklogs.dome;
 
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
 
-import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
+import java.util.UUID;
 
 /**
  * Dome001
@@ -11,49 +16,21 @@ import java.math.BigDecimal;
  */
 public class Dome001 {
 
-    public static void main(String[] args) throws Exception {
-        System.out.println(getResult(new BigDecimal("7848.52")));
-        System.out.println((0.9 * 0.01 * 100 + 0.375 * 0.01 * 900 + 0.12 * 0.01 * 4000 + 0.075 * 0.01 * 2848.52) * 0.80);
+    public static void main(String[] args) {
+        System.out.println(generateJwt());
     }
 
+    public static String generateJwt() {
+        Instant nbf = Instant.now();
+        Instant exp = Instant.now().plus(5, ChronoUnit.MINUTES);
+        Algorithm algorithm = Algorithm.HMAC256("nz4e3wlt2tk6ivx3am2oz66ah25scww5");
 
-    public static BigDecimal getResult(BigDecimal z) {
-        BigDecimal result = new BigDecimal(0);
-        if (z.compareTo(BigDecimal.valueOf(100)) > 0) {
-            result = result.add(BigDecimal.valueOf(100 * 0.9 * 0.01));
-            z = z.subtract(new BigDecimal(100));
-        } else {
-            result = result.add(z.multiply(BigDecimal.valueOf(0.9 * 0.01)));
-            return result.multiply(BigDecimal.valueOf(0.8));
-        }
-        if (z.compareTo(BigDecimal.valueOf(1000)) > 0) {
-            result = result.add(BigDecimal.valueOf(900 * 0.375 * 0.01));
-            z = z.subtract(new BigDecimal(900));
-        } else {
-            result = result.add(z.multiply(BigDecimal.valueOf(0.375 * 0.01)));
-            return result.multiply(BigDecimal.valueOf(0.8));
-        }
-        if (z.compareTo(BigDecimal.valueOf(5000)) > 0) {
-            result = result.add(BigDecimal.valueOf(4000 * 0.12 * 0.01));
-            z = z.subtract(new BigDecimal(4000));
-        } else {
-            result = result.add(z.multiply(BigDecimal.valueOf(0.375 * 0.01)));
-            return result.multiply(BigDecimal.valueOf(0.8));
-        }
-        if (z.compareTo(BigDecimal.valueOf(10000)) > 0) {
-            result = result.add(BigDecimal.valueOf(5000 * 0.075 * 0.01));
-            z = z.subtract(new BigDecimal(5000));
-        } else {
-            result = result.add(z.multiply(BigDecimal.valueOf(0.075 * 0.01)));
-            return result.multiply(BigDecimal.valueOf(0.8));
-        }
-        if (z.compareTo(BigDecimal.valueOf(100000)) > 0) {
-            result = result.add(BigDecimal.valueOf(90000 * 0.015 * 0.01));
-            z = z.subtract(new BigDecimal(90000));
-        } else {
-            result = result.add(z.multiply(BigDecimal.valueOf(0.015 * 0.01)));
-            return result.multiply(BigDecimal.valueOf(0.8));
-        }
-        return result.add(z.multiply(BigDecimal.valueOf(0.01 * 0.01))).multiply(BigDecimal.valueOf(0.8));
+        return JWT.create()
+                .withIssuer("zrkhlfan72qzn7se")
+                .withNotBefore(Date.from(nbf))
+                .withExpiresAt(Date.from(exp))
+                .withJWTId(UUID.randomUUID().toString())
+                .sign(algorithm);
     }
+
 }
