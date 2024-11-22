@@ -22,13 +22,13 @@ import java.security.spec.X509EncodedKeySpec;
  */
 @Slf4j
 public class RsaEncrypt {
-    private final static String PUBLIC_KEY_STRING = "";
+    private final static String PUBLIC_KEY_STRING = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDVtCFvbCVniSaCt+LCAZw7RKALXRw3kXlIh79c1Kv+Jr/Pdr+hMt3oC6fs3NcFoeqxGGIwkIgjivVff3CYqle/oyZkkmByD+Jk25p0ae+xPBEWUumWa4JroA1XOeqVwhJd430wYZijg1HLST900lRkyOFWFt6T+s1H5ItPAuKEQQIDAQAB";
 
-    private final static String PRIVATE_KEY_STRING = "";
+    private final static String PRIVATE_KEY_STRING = "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBANW0IW9sJWeJJoK34sIBnDtEoAtdHDeReUiHv1zUq/4mv892v6Ey3egLp+zc1wWh6rEYYjCQiCOK9V9/cJiqV7+jJmSSYHIP4mTbmnRp77E8ERZS6ZZrgmugDVc56pXCEl3jfTBhmKODUctJP3TSVGTI4VYW3pP6zUfki08C4oRBAgMBAAECgYAH0ymqP8Z617MY9DdnAnzAUCSgEI+479MGDIUS7BfuyBJxO+2LryYgRKpTFPRWmMrUIzVtMSLwUjqRKERs1/KQg6MKI0hotYwkdfkrk0nhhWy1ZLbfJ1VZmuy8EBnm2PkNveFIrU4qVZLQuS9yMH7HUypSxjPivjmURF2ZFwCKZQJBAN7b2lf9OcnYPPy7dXARcoAnHeykxI5uuVJzL3MqVgpnjYlWao2dguzSzmHKd7ajN3BqVkLcER/J+VKTfzzsKVsCQQD1e76Az2VMPjcmNZAVxR/DiPH0F2M2h2q54hh3ofTydZMfwiX00fN9TaJCps32Eo+a7euJwp1fMUULvdXBKl+TAkEAtqXZPWP8iMEAuuGoTkD+ZqmojNo9fb6hhEGDEhAQlFZqWbTJf2codpAPNXaKxtTeCvQb3pAeOL9/532bOoMTIQJBANgPjAKvh8btU3jr199xWp2tYNen5gjOc18b4tEY2RC170IajXHHgHme5NupGMomWALSuWbMxdpM8Sp+cS7M7sUCQHSepTAQrnxWc6NOSf3WAYr4u2GrASy8UTftb3SKjZ26rh9Cf9bdS0Iug9gYQxn2KjaXCo+LWnZTnbTANqKr5o8=";
 
     public static void main(String[] args) {
-        genKeyPair();
-        String s = "12345";
+//        genKeyPair();
+        String s = "tenant1";
         try {
             String s1 = encrypt(s, PUBLIC_KEY_STRING);
             log.info("加密后：{}", s1);

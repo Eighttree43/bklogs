@@ -15,7 +15,7 @@ import java.net.UnknownHostException;
  * @author 八棵树
  */
 @EnableAsync
-@SpringBootApplication(scanBasePackages = {"com.eighttree.bklogs.*", "com.ctsi.*"})
+@SpringBootApplication(scanBasePackages = {"com.eighttree.bklogs.*"})
 @MapperScan(basePackages = "com.eighttree.bklogs.*.dao")
 @Slf4j
 @EnableScheduling
