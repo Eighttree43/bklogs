@@ -2,6 +2,9 @@ package com.eighttree.bklogs.util;
 
 import cn.hutool.core.util.RandomUtil;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * ArrayUtil 类
  *
@@ -65,5 +68,13 @@ public class ArrayUtil {
             nums[i] = RandomUtil.randomInt(limit);
         }
         return nums;
+    }
+
+    public static <T> List<List<T>> toList(T[][] array) {
+        List<List<T>> res = new ArrayList<>();
+        for (T[] ts : array) {
+            res.add(new ArrayList<>(List.of(ts)));
+        }
+        return res;
     }
 }

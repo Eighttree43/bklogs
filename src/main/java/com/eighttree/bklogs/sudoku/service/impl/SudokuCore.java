@@ -17,14 +17,18 @@ import java.util.Map;
 @Service
 public class SudokuCore {
 
-    private  List<List<Integer>> cell;
+    private List<List<Integer>> cell;
 
-    private  Map<Integer, List<Integer>> blockCells;
-    private  int BLOCK_CELL_SIZE;
-    private  boolean finished;
+    private Map<Integer, List<Integer>> blockCells;
+    private int BLOCK_CELL_SIZE;
+    private boolean finished;
 
-    public  List<List<Integer>> solve(List<List<Integer>> solutionCell, int size) {
-        cell = solutionCell;
+    public List<List<Integer>> solve(List<List<Integer>> solutionCell, int size) {
+        cell = new ArrayList<>();
+        for (List<Integer> list : solutionCell) {
+            List<Integer> temp = new ArrayList<>(list);
+            cell.add(temp);
+        }
         //前置检查
         check();
         //初始化数据
@@ -38,7 +42,7 @@ public class SudokuCore {
         return cell;
     }
 
-    private  void coreMethods(int row, int col) {
+    private void coreMethods(int row, int col) {
         if (cell.get(row).get(col) == null || cell.get(row).get(col) == 0) {
             for (int i = 1; ; i++) {
                 if (i == 10) {
@@ -63,7 +67,7 @@ public class SudokuCore {
         }
     }
 
-    private  void next(int row, int col) {
+    private void next(int row, int col) {
         if (row == cell.size() - 1 && col == cell.size() - 1) {
             finished = true;
             return;
@@ -75,7 +79,7 @@ public class SudokuCore {
         }
     }
 
-    private  boolean valueSatisfy(int row, int col, int val) {
+    private boolean valueSatisfy(int row, int col, int val) {
         //判断区块
         if (!blockCells.get(getBlockIndexes(row, col)).isEmpty() && blockCells.get(getBlockIndexes(row, col)).contains(val)) {
             return false;
@@ -102,11 +106,11 @@ public class SudokuCore {
      * @param col 列
      * @return 区块位置
      */
-    public  int getBlockIndexes(int row, int col) {
+    public int getBlockIndexes(int row, int col) {
         return row / BLOCK_CELL_SIZE * BLOCK_CELL_SIZE + col / BLOCK_CELL_SIZE + 1;
     }
 
-    private  void blockCell() {
+    private void blockCell() {
         //初始化区块
         for (int i = 1; i <= cell.size(); i++) {
             List<Integer> list = new ArrayList<>();
@@ -125,18 +129,18 @@ public class SudokuCore {
         }
     }
 
-    private  void check() {
+    private void check() {
         CustomException.throwBy(cell.size() != 9, "暂不支持非9格的数独");
         for (int i = 0; i < cell.size(); i++) {
             CustomException.throwBy(cell.get(i).size() != cell.size(), "请输入标准数独");
         }
     }
 
-    private  boolean isEmpty(Integer value) {
+    private boolean isEmpty(Integer value) {
         return value == null || value == 0;
     }
 
-    private  boolean isNotEmpty(Integer value) {
+    private boolean isNotEmpty(Integer value) {
         return !isEmpty(value);
     }
 }
