@@ -1,17 +1,9 @@
 package com.eighttree.bklogs.util;
 
-import cn.hutool.core.img.ImgUtil;
-import cn.hutool.core.io.FileUtil;
 import com.eighttree.bklogs.ocr.core.Tess4jOcr;
 import com.eighttree.bklogs.sudoku.service.impl.SudokuCore;
 
-import javax.imageio.stream.ImageInputStream;
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
