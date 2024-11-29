@@ -16,12 +16,12 @@ import java.util.List;
  */
 public class SudokuUtil {
     public static void main(String[] args) throws Exception {
-        two();
+        two("C:\\Users\\43126\\Downloads\\Screenshot-小米15 pro-20241129160819.png");
     }
 
-    public static void two() throws Exception {
+    public static void two(String imgPath) throws Exception {
         Date start = new Date();
-        List<List<Integer>> sudoku = getSudokuFromFlyTalk();
+        List<List<Integer>> sudoku = getSudokuFromFlyTalk(imgPath);
         List<List<Integer>> answerList = solveSudoku(sudoku);
         print(sudoku, answerList);
         Date end = new Date();
@@ -72,7 +72,7 @@ public class SudokuUtil {
     /**
      * 全民数独
      */
-    public static List<List<Integer>> getSudokuFromFlyTalk() throws Exception {
+    public static List<List<Integer>> getSudokuFromFlyTalk(String imgPath) throws Exception {
         int x = 55;
         int y = 325;
         int width = 145;
@@ -84,13 +84,15 @@ public class SudokuUtil {
                     x = x + 10;
                 }
                 Rectangle rectangle = new Rectangle(x + (width * j), y + (width * i), 145, 145);
-                String word = Tess4jOcr.getWords("C:\\AAA\\tttttt\\2024_1127_1809_04.png", rectangle);
+                String word = Tess4jOcr.getWords(imgPath, rectangle);
                 if (word == null || word.isEmpty()) {
                     temp.add(0);
                 } else {
                     word = word.replace("\n", "");
-                    if ("b".equals(word)) {
+                    if ("h".equals(word) || "hb".equals(word) || "b".equals(word)) {
                         temp.add(5);
+                    } else if ("Q".equals(word)) {
+                        temp.add(9);
                     } else {
                         try {
                             temp.add(Integer.parseInt(word));
