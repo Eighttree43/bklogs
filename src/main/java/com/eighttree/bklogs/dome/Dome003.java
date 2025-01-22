@@ -1,9 +1,11 @@
 package com.eighttree.bklogs.dome;
 
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.extra.mail.Mail;
-import cn.hutool.extra.mail.MailAccount;
-import cn.hutool.extra.mail.MailUtil;
+import cn.hutool.core.date.CalendarUtil;
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
+
+import java.util.Date;
+import java.util.Locale;
 
 /**
  * Dome003
@@ -13,21 +15,15 @@ import cn.hutool.extra.mail.MailUtil;
  */
 public class Dome003 {
     public static void main(String[] args) {
-        setMess();
-    }
-    public static void setMess() {
-        MailAccount account = new MailAccount();
-        account.setHost("smtp.163.com");
-        account.setPort(25);
-        account.setUser("lixinzhanh@163.com");
-        account.setPass("XASzsNUJAJdD7jQx");
-        account.setFrom("欣展<lixinzhanh@163.com>");
-        account.setAuth(true);
-
-        Mail mail = new Mail(account);
-        mail.setTitle("测试邮件");
-        mail.setContent("测试邮件内容");
-        mail.setTos("431267212@qq.com");
-        mail.send();
+        String s = "May 31, 2024 10:20:36 AM";
+        String s2 = "2024-05-31 10:20:36";
+        try {
+            Date date = new DateTime(CalendarUtil.parseByPatterns(s, Locale.ENGLISH, "MMM dd, yyyy hh:mm:ss a", "yyyy-MM-dd HH:mm:ss"));
+            Date date2 = new DateTime(CalendarUtil.parseByPatterns(s2, Locale.ENGLISH, "MMM dd, yyyy hh:mm:ss a", "yyyy-MM-dd HH:mm:ss"));
+            System.out.println(DateUtil.format(date, "yyyy-MM-dd HH:mm:ss"));
+            System.out.println(DateUtil.format(date2, "yyyy-MM-dd HH:mm:ss"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

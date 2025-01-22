@@ -1,17 +1,10 @@
 package com.eighttree.bklogs.util.excel;
 
-import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.poi.excel.ExcelReader;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
-import com.eighttree.bklogs.ocr.core.BaiduOcr;
-import com.eighttree.bklogs.util.OcrUtil;
-import io.swagger.models.auth.In;
-import org.apache.commons.collections4.EnumerationUtils;
 
 import java.util.*;
-
-import static java.util.Map.entry;
 
 /**
  * Excel006
@@ -28,38 +21,38 @@ public class Excel006 {
             "阿贝多", "钟离", "达达利亚", "可莉", "温迪", "琴", "刻晴", "迪卢克", "莫娜", "派蒙", "七七", "欧洛伦", "卡齐娜", "赛索斯",
             "嘉明", "夏沃蕾", "夏洛蒂", "菲米尼", "琳妮特", "绮良良", "卡维", "米卡", "瑶瑶", "珐露珊", "莱依拉", "坎蒂丝", "多莉", "柯莱",
             "鹿野院平藏", "久岐忍", "云堇", "五郎", "托马", "九条裟罗", "早柚", "烟绯", "罗莎莉亚", "辛焱", "迪奥娜", "砂糖", "菲谢尔", "丽莎",
-            "北斗", "雷泽", "安柏", "班尼特", "香菱", "芭芭拉", "行秋", "凝光", "诺艾尔", "凯亚", "重云", "空", "荧"
+            "北斗", "雷泽", "安柏", "班尼特", "香菱", "芭芭拉", "行秋", "凝光", "诺艾尔", "凯亚", "重云", "空", "荧", "空井井"
     );
 
     public static void main(String[] args) {
-        Map<String, Integer> map = Map.ofEntries(
-                entry("嘉明", 384),
-                entry("菲米尼", 331),
-                entry("宵宫", 214),
-                entry("神里绫人", 210),
-                entry("那维莱特", 206),
-                entry("久岐忍", 210),
-                entry("香菱", 203),
-                entry("卡齐娜", 192),
-                entry("纳西妲", 131),
-                entry("枫原万叶", 130),
-                entry("白术", 109),
-                entry("云堇", 101),
-                entry("林尼", 86),
-                entry("娜维娅", 75),
-                entry("菲谢尔", 67),
-                entry("提纳里", 67),
-                entry("芭芭拉", 64),
-                entry("雷电将军", 62),
-                entry("派蒙", 104),
-                entry("莫娜", 58),
-                entry("荒泷一斗", 52),
-                entry("早柚", 30),
-                entry("恰斯卡", 20),
-                entry("迪希雅", 20),
-                entry("芙宁娜", 11),
-                entry("多莉", 8)
-        );
+        String s = "丽莎 502\n" +
+                "菲米尼 337\n" +
+                "阿贝多 304\n" +
+                "迪希雅 192\n" +
+                "优菈 143\n" +
+                "久岐忍 139\n" +
+                "菲谢尔 116\n" +
+                "宵宫 93\n" +
+                "申鹤 71\n" +
+                "克洛琳德 71\n" +
+                "那维莱特 65\n" +
+                "莫娜 63\n" +
+                "阿蕾奇诺 62\n" +
+                "达达利亚 52\n" +
+                "久岐忍 28\n" +
+                "甘雨 27\n" +
+                "绮良良 19";
+
+        Map<String, Integer> map = new HashMap<>();
+        for (String line : s.split("\n")) {
+            String[] split = line.split(" ");
+            if (map.containsKey(split[0])) {
+                map.put(split[0], map.get(split[0]) + Integer.parseInt(split[1]));
+            } else {
+                map.put(split[0], Integer.parseInt(split[1]));
+            }
+        }
+//        addDb(map);
         dbToYun();
     }
 
@@ -67,7 +60,7 @@ public class Excel006 {
         ExcelReader reader = ExcelUtil.getReader("C:\\AAA\\tttttt\\原始数据.xlsx");
         List<List<Object>> all = reader.read();
         reader.close();
-        int time = Integer.parseInt(all.get(all.size() - 1).get(2).toString()) + 10;
+        int time = all.isEmpty() ? 10 : Integer.parseInt(all.get(all.size() - 1).get(2).toString()) + 10;
         for (Map.Entry<String, Integer> entry : map.entrySet()) {
             if (!NAMES.contains(entry.getKey())) {
                 throw new RuntimeException("名字不存在::" + entry.getKey());
@@ -147,7 +140,6 @@ public class Excel006 {
                 Long b = Long.valueOf(o2.get(size).toString());
                 return b.compareTo(a);
             }
-
         });
         yunAll.addAll(lists);
 
