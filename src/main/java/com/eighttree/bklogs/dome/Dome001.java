@@ -17,7 +17,8 @@ import java.util.UUID;
 public class Dome001 {
 
     public static void main(String[] args) {
-        System.out.println(generateJwt());
+        String auth = "[{\"type\":\"input\",\"typeName\":\"单行输入\",\"icon\":\"icon_single-line_outlined\",\"id\":\"fed9c8d4-48c6-4678-893f-833811bc3134\",\"settings\":{\"name\":\"单行输入1\",\"placeholder\":\"\",\"required\":false,\"unique\":false,\"inputType\":\"text\",\"mapping\":{\"columnName\":\"char1\",\"type\":\"nvarchar\",\"typeOptions\":[{\"value\":\"nvarchar\",\"label\":\"字符串\"}]}}},{\"type\":\"input\",\"typeName\":\"单行输入\",\"icon\":\"icon_single-line_outlined\",\"id\":\"5d22712b-c117-4cb9-81a4-2d5df3111798\",\"settings\":{\"name\":\"单行输入2\",\"placeholder\":\"\",\"required\":false,\"unique\":false,\"inputType\":\"text\",\"mapping\":{\"columnName\":\"char2\",\"type\":\"nvarchar\",\"typeOptions\":[{\"value\":\"nvarchar\",\"label\":\"字符串\"}]}}}]";
+        System.out.println(auth);
     }
 
     public static String generateJwt() {

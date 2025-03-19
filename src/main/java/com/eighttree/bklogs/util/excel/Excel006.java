@@ -25,23 +25,17 @@ public class Excel006 {
     );
 
     public static void main(String[] args) {
-        String s = "丽莎 502\n" +
-                "菲米尼 337\n" +
-                "阿贝多 304\n" +
-                "迪希雅 192\n" +
-                "优菈 143\n" +
-                "久岐忍 139\n" +
-                "菲谢尔 116\n" +
-                "宵宫 93\n" +
-                "申鹤 71\n" +
-                "克洛琳德 71\n" +
-                "那维莱特 65\n" +
-                "莫娜 63\n" +
-                "阿蕾奇诺 62\n" +
-                "达达利亚 52\n" +
-                "久岐忍 28\n" +
-                "甘雨 27\n" +
-                "绮良良 19";
+        String s = "菲米尼 995\n" +
+                "丽莎 356\n" +
+                "菲谢尔 167\n" +
+                "纳西妲 168\n" +
+                "瑶瑶 155\n" +
+                "久岐忍 126\n" +
+                "柯莱 91\n" +
+                "久岐忍 77\n" +
+                "阿蕾奇诺 66\n" +
+                "温迪 54\n" +
+                "诺艾尔 8";
 
         Map<String, Integer> map = new HashMap<>();
         for (String line : s.split("\n")) {
@@ -52,8 +46,8 @@ public class Excel006 {
                 map.put(split[0], Integer.parseInt(split[1]));
             }
         }
-//        addDb(map);
-        dbToYun();
+        addDb(map);
+//        dbToYun();
     }
 
     private static void addDb(Map<String, Integer> map) {
@@ -61,6 +55,7 @@ public class Excel006 {
         List<List<Object>> all = reader.read();
         reader.close();
         int time = all.isEmpty() ? 10 : Integer.parseInt(all.get(all.size() - 1).get(2).toString()) + 10;
+        System.out.println("当前时间:::" + time);
         for (Map.Entry<String, Integer> entry : map.entrySet()) {
             if (!NAMES.contains(entry.getKey())) {
                 throw new RuntimeException("名字不存在::" + entry.getKey());
