@@ -66,9 +66,11 @@ const:
   captcha-id: "CAPTCHA_ID"
   user-auth-info: "USER_AUTH_INFO:"
   token-time-out: 86400
-  open-ai-api-key: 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
-  baidu-ocr-ak: "vrNq4kRKpGuwIy74rzkYn7lC"
-  baidu-ocr-sk: "ArQdpuYGrKxcniKG3ehOFM33RLQGOVfa"
+  open-ai-api-key: xxxxx
+  baidu-ocr-ak: xxxxx
+  baidu-ocr-sk: xxxxx
+  baidu-fanyi-appid: xxxxx
+  baidu-fanyi-secretKey: xxxxx
 # swagger
 springfox:
   documentation:

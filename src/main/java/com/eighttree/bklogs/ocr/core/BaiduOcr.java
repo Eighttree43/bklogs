@@ -7,6 +7,7 @@ import cn.hutool.http.HttpResponse;
 import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
+import com.eighttree.bklogs.common.constant.CommonConst;
 import com.eighttree.bklogs.common.exception.CustomException;
 import lombok.extern.slf4j.Slf4j;
 
@@ -25,12 +26,9 @@ import java.util.List;
 public class BaiduOcr {
     private String accessToken;
 
-    private static final String AK = "vrNq4kRKpGuwIy74rzkYn7lC";
-    private static final String SK = "ArQdpuYGrKxcniKG3ehOFM33RLQGOVfa";
-
     public void getAccessToken() {
         String accessTokenUrl = "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=%s&client_secret=%s";
-        String requestUrl = String.format(accessTokenUrl, AK, SK);
+        String requestUrl = String.format(accessTokenUrl, CommonConst.BAIDU_OCR_AK, CommonConst.BAIDU_OCR_SK);
         HttpRequest request = HttpUtil.createGet(requestUrl);
 
         try (HttpResponse response = request.execute()) {

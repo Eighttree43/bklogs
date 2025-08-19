@@ -4,6 +4,7 @@ import cn.hutool.crypto.digest.MD5;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.json.JSON;
 import cn.hutool.json.JSONUtil;
+import com.eighttree.bklogs.common.constant.CommonConst;
 
 /**
  * BaiduFanYiUtil
@@ -19,8 +20,8 @@ public class BaiduFanYiUtil {
     }
 
     public static String toFanYi(String q) {
-        final String appid = "20191028000346334";
-        final String securityKey = "Op6_DfhYn01LK7Nm0kei";
+        final String appid = CommonConst.BAIDU_FANYI_APPID;
+        final String securityKey = CommonConst.BAIDU_FANYI_SECRETKEY;
         String salt = String.valueOf(System.currentTimeMillis());
         String sign = MD5.create().digestHex(appid + q + salt + securityKey);
 

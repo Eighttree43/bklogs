@@ -32,6 +32,10 @@ public class CommonConst {
 
     public static String BAIDU_OCR_SK;
 
+    public static String BAIDU_FANYI_APPID;
+
+    public static String BAIDU_FANYI_SECRETKEY;
+
     public void setCaptchaId(String captchaId) {
         CAPTCHA_ID = captchaId;
     }
@@ -54,5 +58,13 @@ public class CommonConst {
 
     public void setBaiduOcrSk(String baiduOcrSk) {
         BAIDU_OCR_SK = baiduOcrSk;
+    }
+
+    public void setBaiduFanyiAppid(String baiduFanyiAppid) {
+        BAIDU_FANYI_APPID = baiduFanyiAppid;
+    }
+
+    public void setBaiduFanyiSecretkey(String baiduFanyiSecretkey) {
+        BAIDU_FANYI_SECRETKEY = baiduFanyiSecretkey;
     }
 }
