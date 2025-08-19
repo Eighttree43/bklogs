@@ -1,3 +1,12 @@
 spring:
   profiles:
     active: dev
+const:
+  captcha-id: "CAPTCHA_ID"
+  user-auth-info: "USER_AUTH_INFO:"
+  token-time-out: 86400
+  open-ai-api-key: xxxxx
+  baidu-ocr-ak: xxxxx
+  baidu-ocr-sk: xxxxx
+  baidu-fanyi-appid: xxxxx
+  baidu-fanyi-secretKey: xxxxx

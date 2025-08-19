@@ -62,13 +62,6 @@ sa-token:
   token-prefix: Bearer
   # token名
   token-name: Authorization
-const:
-  captcha-id: "CAPTCHA_ID"
-  user-auth-info: "USER_AUTH_INFO:"
-  token-time-out: 86400
-  open-ai-api-key: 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
-  baidu-ocr-ak: "vrNq4kRKpGuwIy74rzkYn7lC"
-  baidu-ocr-sk: "ArQdpuYGrKxcniKG3ehOFM33RLQGOVfa"
 # swagger
 springfox:
   documentation:
