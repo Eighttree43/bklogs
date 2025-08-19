@@ -1,11 +1,14 @@
 package com.eighttree.bklogs.dome;
 
+import cn.hutool.core.io.FileUtil;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.Locale;
 import java.util.UUID;
 
 /**
@@ -17,8 +20,9 @@ import java.util.UUID;
 public class Dome001 {
 
     public static void main(String[] args) {
-        String auth = "[{\"type\":\"input\",\"typeName\":\"单行输入\",\"icon\":\"icon_single-line_outlined\",\"id\":\"fed9c8d4-48c6-4678-893f-833811bc3134\",\"settings\":{\"name\":\"单行输入1\",\"placeholder\":\"\",\"required\":false,\"unique\":false,\"inputType\":\"text\",\"mapping\":{\"columnName\":\"char1\",\"type\":\"nvarchar\",\"typeOptions\":[{\"value\":\"nvarchar\",\"label\":\"字符串\"}]}}},{\"type\":\"input\",\"typeName\":\"单行输入\",\"icon\":\"icon_single-line_outlined\",\"id\":\"5d22712b-c117-4cb9-81a4-2d5df3111798\",\"settings\":{\"name\":\"单行输入2\",\"placeholder\":\"\",\"required\":false,\"unique\":false,\"inputType\":\"text\",\"mapping\":{\"columnName\":\"char2\",\"type\":\"nvarchar\",\"typeOptions\":[{\"value\":\"nvarchar\",\"label\":\"字符串\"}]}}}]";
-        System.out.println(auth);
+        String path = "C:\\AAA\\work\\project\\project\\zhejin\\yangpu\\yangpu_multi_cell_merge_v2\\backend\\src\\main\\resources\\sql\\init_pg.sql";
+        String s = FileUtil.readString(path, StandardCharsets.UTF_8);
+        FileUtil.writeString(s.toLowerCase(Locale.ROOT), path, StandardCharsets.UTF_8);
     }
 
     public static String generateJwt() {

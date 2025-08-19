@@ -15,7 +15,7 @@ public class BatchReplaceFileUtil {
 
     public static void main(String[] args) {
         // 使用前请修改为实际目录路径
-        String targetDirectory = "C:\\AAA\\work\\project\\project\\open\\dinky\\stream_m_1";
+        String targetDirectory = "C:\\AAA\\work\\project\\project\\zhejin\\yangpu\\EngiFile";
         processDirectory(new File(targetDirectory));
     }
 
@@ -65,9 +65,9 @@ public class BatchReplaceFileUtil {
 
             // 读取并替换内容
             String content = Files.readString(path);
-            content = content.replace("dinky", "stream")
-                    .replace("Dinky", "Stream")
-                    .replace("DINKY", "STREAM")
+            content = content.replace("ruoyi", "engifile")
+                    .replace("Ruoyi", "Engifile")
+                    .replace("RuoYi", "EngiFile")
             ;
 
             // 写入临时文件
@@ -85,9 +85,9 @@ public class BatchReplaceFileUtil {
     }
 
     private static void renameFile(File file) {
-        String newName = file.getName().replace("dinky", "stream")
-                .replace("Dinky", "Stream")
-                .replace("DINKY", "STREAM");
+        String newName = file.getName().replace("ruoyi", "engifile")
+                .replace("Ruoyi", "Engifile")
+                .replace("RuoYi", "EngiFile");
         if (!newName.equals(file.getName())) {
             File newFile = new File(file.getParentFile(), newName);
             if (file.renameTo(newFile)) {

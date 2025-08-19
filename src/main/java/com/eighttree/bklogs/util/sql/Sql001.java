@@ -1,6 +1,5 @@
 package com.eighttree.bklogs.util.sql;
 
-import cn.hutool.core.util.StrUtil;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
 import lombok.extern.slf4j.Slf4j;
@@ -9,12 +8,7 @@ import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Sql001
@@ -25,9 +19,9 @@ import java.util.Map;
 @Slf4j
 public class Sql001 {
     public static void main(String[] args) throws Exception {
-        String driver = "com.kingbase8.Driver";
-        String url = "jdbc:kingbase8://127.0.0.1:54321/dataelit?currentSchema=pro&stringtype=unspecified";
-        String user = "system";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://127.0.0.1:3306/datains?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true";
+        String user = "root";
         String password = "431267212";
         //获取数据库链接
         Class.forName(driver);
@@ -36,15 +30,20 @@ public class Sql001 {
         DatabaseMetaData metaData = connection.getMetaData();
         log.info("获取数据表中...");
         // 获取所有表
-        ResultSet tableResultSet = metaData.getTables(null, null, "little_%", new String[]{"TABLE"});
+        ResultSet tableResultSet = metaData.getTables(null, connection.getCatalog(), null, new String[]{"TABLE"});
         log.info("字段处理中...");
         List<List<String>> hang = new ArrayList<>();
         List<List<String>> tableList = new ArrayList<>();
         while (tableResultSet.next()) {
             String tableName = tableResultSet.getString("TABLE_NAME");
             String tableComment = tableResultSet.getString("REMARKS");
-            hang.add(Collections.singletonList(StrUtil.isEmpty(tableComment) ? tableName : tableComment));
-            tableList.add(Arrays.asList(tableComment, tableName));
+            hang.add(Arrays.asList(null, null, null, null));
+            hang.add(Arrays.asList(tableName));
+            if (tableComment != null && !tableComment.isEmpty()) {
+                hang.add(Arrays.asList(tableComment));
+            }
+            hang.add(Arrays.asList("序号", "字段名称", "字段类型", "长度", "描述"));
+//            tableList.add(Arrays.asList(tableComment, tableName));
             // 获取表字段结构
             ResultSet columnResultSet = metaData.getColumns(null, "%", tableName, "%");
 
@@ -54,14 +53,16 @@ public class Sql001 {
                 String columnName = columnResultSet.getString("COLUMN_NAME");
                 // 数据类型
                 String columnType = columnResultSet.getString("TYPE_NAME");
+                // 字段长度
+                int columnSize = columnResultSet.getInt("COLUMN_SIZE");
                 // 描述
                 String remarks = columnResultSet.getString("REMARKS");
-                hang.add(Arrays.asList(columnName, columnType, "否", null, null, remarks));
+                hang.add(Arrays.asList(String.valueOf(i), columnName, columnType, String.valueOf(columnSize), remarks));
                 i++;
             }
         }
         log.info("写出到文件中...");
-        ExcelWriter writer = ExcelUtil.getWriter("C:\\AAA\\tttttt\\123.xlsx");
+        ExcelWriter writer = ExcelUtil.getWriter("C:\\AAA\\tttttt\\datains_v1.9.1_db.xlsx");
         writer.write(hang).write(tableList);
         writer.close();
         log.info("执行完成！");
